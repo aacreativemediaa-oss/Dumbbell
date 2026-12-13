@@ -1,0 +1,6 @@
+.hyperframes/
+node_modules/
+.DS_Store
+.transcode-cache/
+assets/video/
+renders/

@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+      :root {
+        --pink: #ff2e7e; --green: #c6ff00; --yellow: #ffd400; --red: #ff3b30; --orange: #ff8a00;
+        --ink: #111111; --card: rgba(14, 14, 16, 0.86);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #src { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      /* ---------- pills ---------- */
+      .pill {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 24.3px; line-height: 1;
+        text-transform: uppercase; letter-spacing: 0.01em; white-space: nowrap;
+        padding: 11px 22px 12px; border-radius: 999px;
+        border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink);
+      }
+      .pill.sm { font-size: 21.6px; padding: 9px 18px 10px; gap: 7px; }
+      .pill .ic { width: 1em; height: 1em; flex: none; }
+      .pill .ic path { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+      .g { background: rgba(198, 255, 0, 0.6); color: var(--ink); }
+      .y { background: rgba(255, 212, 0, 0.6); color: var(--ink); }
+      .r { background: rgba(255, 59, 48, 0.6); color: #fff; }
+      .w { background: rgba(255, 255, 255, 0.6); color: var(--ink); }
+      .pillrow { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; }
+
+      /* ---------- hook ---------- */
+      #hook { position: absolute; left: 0; top: 300px; width: 1080px; text-align: center; }
+      #chip {
+        display: inline-flex; align-items: center; gap: 12px;
+        font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 24.3px; line-height: 1;
+        color: #fff; background: var(--ink); padding: 11px 22px 12px; border-radius: 999px;
+        border: 3px solid var(--green);
+      }
+      #chip i { width: 13px; height: 13px; border-radius: 50%; background: var(--green); display: block; }
+      .hl {
+        display: block; font-family: "Anton", sans-serif; font-size: 61.2px; line-height: 1.12;
+        text-transform: uppercase; -webkit-text-stroke: 9px #000; paint-order: stroke fill;
+        text-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+      }
+      #hl1 { color: var(--green); margin-top: 20px; }
+      #hl2 { color: #fff; }
+      #hl2 span { display: inline-block; }
+      #sub { margin-top: 23px; display: inline-block; position: relative; }
+      #sub-bg { position: absolute; inset: 0; background: var(--pink); transform: skewX(-12deg); border: 3px solid var(--ink); box-shadow: 0 6px 0 var(--ink); }
+      #sub-tx {
+        position: relative; display: block; padding: 11px 27px 13px;
+        font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 32.4px; line-height: 1;
+        color: #fff; text-transform: uppercase; white-space: nowrap;
+      }
+
+      /* ---------- infographic cards ---------- */
+      .card {
+        position: absolute; left: 120px; top: 290px; width: 840px;
+        background: var(--card); border: 4px solid var(--green); border-radius: 30px;
+        padding: 26px 32px 32px; box-shadow: 0 14px 0 rgba(0, 0, 0, 0.35);
+      }
+      .card-in { position: relative; }
+      .ttl { font-family: "Anton", sans-serif; font-size: 36px; line-height: 1.1; color: #fff; text-transform: uppercase; }
+      .kick { margin-bottom: 14px; }
+      .list { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 22px; }
+      .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; align-items: center; }
+      .lbl { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 21.6px; line-height: 1.2; color: #e8e8e8; text-transform: uppercase; }
+      .note { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 21.6px; line-height: 1.3; color: #d9d9d9; margin-top: 22px; }
+
+
+      /* two-column blocks */
+      .cols { display: flex; gap: 24px; margin-top: 20px; }
+      .col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+      .colh { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 21.6px; line-height: 1; text-transform: uppercase; padding-bottom: 2px; }
+      .cg { color: var(--green); } .cr { color: var(--red); } .cy { color: var(--yellow); }
+      .name { font-family: "Anton", sans-serif; font-size: 36px; line-height: 1.05; color: #fff; text-transform: uppercase; }
+      .lbl.wrap { text-transform: none; color: #e8e8e8; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-top: 18px; justify-items: start; }
+      .big { font-family: "Anton", sans-serif; font-size: 61.2px; line-height: 1.1; text-transform: uppercase; }
+      #area-num { color: var(--green); }
+      .sep { height: 3px; background: rgba(255, 255, 255, 0.25); margin: 18px 0 2px; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="123.38" data-fps="60" data-width="1080" data-height="1920">
+      <video id="src" class="clip" src="assets/video/src.mp4" data-start="0" data-duration="123.38" data-track-index="0" muted playsinline></video>
+
+      <!-- HOOK 0 - 4.693 -->
+      <div id="hook" class="clip" data-start="0" data-duration="4.693" data-track-index="1">
+        <div id="chip"><i></i>PANDUAN REKREASI</div>
+        <span id="hl1" class="hl">9 DARIPADA 10 ORANG</span>
+        <span id="hl2" class="hl"><span>AKAN SESAT DI SINI!</span></span>
+        <div id="sub"><div id="sub-bg"></div><span id="sub-tx">&amp; TAK JUMPA PLAYGROUND NI</span></div>
+      </div>
+
+      <!-- INFO: lokasi 4.693 - 8.408 -->
+      <div id="card-loc" class="card clip" data-start="4.693" data-duration="3.715" data-track-index="2">
+        <div class="card-in">
+          <div class="kick"><span id="loc-k" class="pill sm y">PUTRAJAYA</span></div>
+          <div class="ttl">TAMAN SAUJANA HIJAU</div>
+          <div class="row"><span id="loc-a" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>TAMAN PALING SPECIAL</span></div>
+        </div>
+      </div>
+
+      <div id="p01" class="pillrow clip" data-start="10.04" data-duration="6.433" data-track-index="3" style="top: 480px"><span class="pill g">VIBE MACAM DI EUROPE</span></div>
+      <div id="p02" class="pillrow clip" data-start="12.38" data-duration="4.093" data-track-index="4" style="top: 552px"><span class="pill w">KATA ORANG LAH, AKU BELUM PERNAH PERGI</span></div>
+
+      <!-- INFO: 2 laluan 16.473 - 31.698 -->
+      <div id="card-route" class="card clip" data-start="16.473" data-duration="15.225" data-track-index="2">
+        <div class="card-in">
+          <div class="ttl">2 LALUAN KE TAMAN PERMAINAN</div>
+          <div class="cols">
+            <div class="col" id="rt-c1">
+              <span class="colh cg">LALUAN 1</span>
+              <span class="name">PINE WALK</span>
+              <span id="rt-a" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>VIEW POKOK PINE</span>
+              <span id="rt-b" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>SPOT PHOTOSHOOT</span>
+            </div>
+            <div class="col" id="rt-c2">
+              <span class="colh cy">LALUAN 2</span>
+              <span class="name">JALAN UTAMA</span>
+              <span id="rt-c" class="pill sm w">NAIK TANGGA SIKIT</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INFO: simpang 31.698 - 48.760 -->
+      <div id="card-fork" class="card clip" data-start="31.698" data-duration="17.062" data-track-index="2">
+        <div class="card-in">
+          <div class="ttl">SIMPANG DEPAN: PILIH BETUL-BETUL</div>
+          <div class="cols">
+            <div class="col" id="fk-c1">
+              <span id="fk-l" class="pill sm r"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>KIRI</span>
+              <span id="fk-l2" class="lbl wrap">Boleh jumpa, tapi lepas brisk walk 3 km</span>
+            </div>
+            <div class="col" id="fk-c2">
+              <span id="fk-r" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>KANAN</span>
+              <span id="fk-r2" class="lbl wrap">Terus ke taman permainan</span>
+              <span id="fk-s1" class="pill sm w">1. BELOK KANAN</span>
+              <span id="fk-s2" class="pill sm w">2. BELOK KIRI</span>
+              <span id="fk-s3" class="pill sm w">3. BELOK KANAN</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INFO: arah 48.760 - 60.40 -->
+      <div id="card-dir" class="card clip" data-start="48.76" data-duration="11.64" data-track-index="2">
+        <div class="card-in">
+          <div class="ttl">ARAH KE TAMAN PERMAINAN</div>
+          <div class="list">
+            <span id="dr-1" class="pill sm w">4. NAIK BUKIT</span>
+            <span id="dr-2" class="pill sm w">5. ±2 MINIT: TANDAS DI KIRI</span>
+            <span id="dr-3" class="pill sm w">6. TERUS KE DEPAN</span>
+            <span id="dr-4" class="pill sm w">7. AMBIL KIRI</span>
+            <span id="dr-5" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>SAMPAI TAMAN PERMAINAN!</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INFO: fitness 60.40 - 72.46 -->
+      <div id="card-fit" class="card clip" data-start="60.4" data-duration="12.06" data-track-index="2">
+        <div class="card-in">
+          <div class="ttl">PERALATAN FITNESS</div>
+          <div id="ft-l" class="lbl" style="margin-top: 12px">ANAK-ANAK BOLEH BUAT FITNESS</div>
+          <div class="grid">
+            <span id="ft-1" class="pill sm g">CHIN-UP BAR</span>
+            <span id="ft-2" class="pill sm g">VERTICAL LADDER</span>
+            <span id="ft-3" class="pill sm g">LEG LIFT</span>
+            <span id="ft-4" class="pill sm g">NET CLIMBER</span>
+            <span id="ft-5" class="pill sm g">BACK PULL</span>
+            <span id="ft-6" class="pill sm g">SIT-UP BENCH</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="p03" class="pillrow clip" data-start="73.0" data-duration="2.06" data-track-index="3" style="top: 480px"><span class="pill w">SIMPLE &amp; MINIMALIST</span></div>
+      <div id="p04" class="pillrow clip" data-start="76.2" data-duration="4.92" data-track-index="3" style="top: 480px"><span class="pill g">VIEW SANGAT CANTIK</span></div>
+      <div id="p05" class="pillrow clip" data-start="78.28" data-duration="2.84" data-track-index="4" style="top: 552px"><span class="pill g">POKOK-POKOK PINE</span></div>
+      <div id="p06" class="pillrow clip" data-start="79.6" data-duration="1.52" data-track-index="5" style="top: 624px"><span class="pill g">GAMBAR ANAK LAWA GILA</span></div>
+      <div id="p07" class="pillrow clip" data-start="83.36" data-duration="1.6" data-track-index="3" style="top: 480px"><span class="pill w">HAUS? ADA JUAL AIR DI DEPAN</span></div>
+
+      <!-- INFO: besar & spot 84.96 - 93.74 -->
+      <div id="card-spot" class="card clip" data-start="84.96" data-duration="8.78" data-track-index="2">
+        <div class="card-in">
+          <div class="ttl">TAMAN NI MEMANG BESAR GILA</div>
+          <div class="big"><span id="area-num">0</span> <span style="color:#fff">EKAR*</span></div>
+          <div class="sep"></div>
+          <div id="sp-l" class="lbl" style="margin-top: 14px">SPOT MENARIK UNTUK:</div>
+          <div class="row" style="margin-top: 12px">
+            <span id="sp-1" class="pill sm g">OOTD</span>
+            <span id="sp-2" class="pill sm g">PHOTOSHOOT KONVO</span>
+            <span id="sp-3" class="pill sm g">WEDDING</span>
+            <span id="sp-4" class="pill sm g">PIKNIK</span>
+          </div>
+          <div class="note" style="font-size: 18px; margin-top: 16px">*Sumber: papan info Taman Saujana Hijau</div>
+        </div>
+      </div>
+
+      <div id="p08" class="pillrow clip" data-start="94.3" data-duration="1.94" data-track-index="3" style="top: 480px"><span class="pill w">AKU PERGI TAK SAMPAI 10% PUN</span></div>
+      <div id="p09" class="pillrow clip" data-start="97.64" data-duration="6.06" data-track-index="3" style="top: 300px"><span class="pill w">TEMPAT AKU SHOOT KONTEN</span></div>
+      <div id="p10" class="pillrow clip" data-start="99.7" data-duration="4.0" data-track-index="4" style="top: 372px"><span class="pill w">PACAK JE KAMERA</span></div>
+      <div id="p11" class="pillrow clip" data-start="102.04" data-duration="1.66" data-track-index="5" style="top: 444px"><span class="pill g">BACKGROUND TETAP CANTIK</span></div>
+
+      <!-- INFO: peraturan 103.70 - 107.38 -->
+      <div id="card-rules" class="card clip" data-start="103.7" data-duration="3.68" data-track-index="2">
+        <div class="card-in">
+          <div class="ttl">PERATURAN TAMAN</div>
+          <div class="cols">
+            <div class="col">
+              <span id="ru-h" class="colh cr">TAK BOLEH</span>
+              <div class="row" style="margin-top: 0">
+                <span id="ru-1" class="pill sm r"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>BASIKAL</span>
+                <span id="ru-2" class="pill sm r"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>SKATEBOARD</span>
+                <span id="ru-3" class="pill sm r"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>DRONE</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p12" class="pillrow clip" data-start="109.4" data-duration="3.0" data-track-index="3" style="top: 480px"><span class="pill y">SEARCH: TAMAN SAUJANA HIJAU PUTRAJAYA</span></div>
+      <div id="p13" class="pillrow clip" data-start="112.8" data-duration="3.32" data-track-index="3" style="top: 480px"><span class="pill w">DAH SAMPAI PUTRAJAYA?</span></div>
+      <div id="p14" class="pillrow clip" data-start="114.36" data-duration="1.76" data-track-index="4" style="top: 552px"><span class="pill y">RUGI KALAU TAK SINGGAH!</span></div>
+      <div id="p15" class="pillrow clip" data-start="117.06" data-duration="1.92" data-track-index="3" style="top: 480px"><span class="pill w">HARAP BERMANFAAT!</span></div>
+      <div id="p16" class="pillrow clip" data-start="119.38" data-duration="4.0" data-track-index="3" style="top: 480px"><span class="pill y">JANGAN LUPA SAVE &amp; SHARE</span></div>
+      <div id="p17" class="pillrow clip" data-start="120.9" data-duration="2.48" data-track-index="4" style="top: 552px"><span class="pill w">SENANG KAWAN CARI NANTI</span></div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t) => tl.fromTo(sel, { scale: 0.55, opacity: 0, y: 14 }, { scale: 1, opacity: 1, y: 0, duration: 0.32, ease: "back.out(2.2)" }, t);
+      const out = (sel, t) => tl.to(sel, { opacity: 0, scale: 0.92, duration: 0.12, ease: "power2.in" }, t);
+      const fade = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, t);
+      const count = (id, to, t, d) => { const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: to, duration: d, ease: "power2.out",
+        onUpdate: () => { document.getElementById(id).textContent = Math.round(o.v); } }, t); };
+
+      // HOOK
+      pop("#chip", 0.05);
+      tl.fromTo("#hl1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.12);
+      tl.fromTo("#hl2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.3);
+      tl.fromTo("#hl2 span", { x: 0, rotation: 0 }, { keyframes: [
+        { x: -5, rotation: -1.2, duration: 0.06 }, { x: 5, rotation: 1.2, duration: 0.06 },
+        { x: -3, rotation: -0.6, duration: 0.06 }, { x: 0, rotation: 0, duration: 0.06 },
+        { x: 0, rotation: 0, duration: 0.56 } ], repeat: 5, ease: "none" }, 0.62);
+      tl.fromTo("#sub", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 3.44);
+      out("#hook > *", 4.56);
+
+      // cards in/out
+      document.querySelectorAll(".card").forEach((c) => {
+        const s = +c.dataset.start, d = +c.dataset.duration;
+        tl.fromTo(c, { opacity: 0, y: -30, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out" }, s + 0.02);
+        tl.to(c, { opacity: 0, y: -20, duration: 0.14, ease: "power2.in" }, s + d - 0.15);
+      });
+
+      // lokasi
+      pop("#loc-k", 5.02); pop("#loc-a", 6.62);
+      // laluan
+      fade("#rt-c1 .colh, #rt-c1 .name", 21.1); pop("#rt-a", 22.98); pop("#rt-b", 25.4);
+      fade("#rt-c2 .colh, #rt-c2 .name", 28.54); pop("#rt-c", 30.3);
+      // simpang
+      pop("#fk-l", 35.68); fade("#fk-l2", 40.08);
+      pop("#fk-r", 43.68); fade("#fk-r2", 43.9); pop("#fk-s1", 44.1); pop("#fk-s2", 46.22); pop("#fk-s3", 47.8);
+      // arah
+      pop("#dr-1", 50.44); pop("#dr-2", 53.26); pop("#dr-3", 55.92); pop("#dr-4", 57.66); pop("#dr-5", 59.18);
+      // fitness
+      fade("#ft-l", 62.32);
+      pop("#ft-1", 64.92); pop("#ft-2", 66.26); pop("#ft-3", 67.9); pop("#ft-4", 69.08); pop("#ft-5", 70.42); pop("#ft-6", 71.52);
+      // spot
+      count("area-num", 117, 85.36, 1.1);
+      fade("#sp-l", 87.22); pop("#sp-1", 89.42); pop("#sp-2", 90.44); pop("#sp-3", 91.38); pop("#sp-4", 92.42);
+      // peraturan
+      fade("#ru-h", 104.74); pop("#ru-1", 105.32); pop("#ru-2", 105.92); pop("#ru-3", 106.92);
+
+      // standalone pills
+      document.querySelectorAll(".pillrow").forEach((r) => {
+        const s = +r.dataset.start, d = +r.dataset.duration;
+        pop(r.firstElementChild, s);
+        out(r.firstElementChild, s + d - 0.12);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
