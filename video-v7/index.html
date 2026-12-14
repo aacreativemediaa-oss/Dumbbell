@@ -22,10 +22,11 @@
         --gold: #ffd23f;
         --red: #ff4d4d;
         --green: #22c55e;
-        --fs-headline: 100px;
-        --fs-sub: 47px;
-        --fs-caption: 40px;
-        --fs-chip: 19px;
+        /* this video only: every text size reduced 20% on request (100/47/40/19 → 80/38/32/15) */
+        --fs-headline: 80px;
+        --fs-sub: 38px;
+        --fs-caption: 32px;
+        --fs-chip: 15px;
         --font-display: "Anton", sans-serif;
         --font-body: "Montserrat", sans-serif;
         /* muscle colours (legend dots use the same values) */
@@ -115,7 +116,7 @@
         inset: 0;
         z-index: 5;
         background:
-          linear-gradient(180deg, rgba(8, 9, 12, 0.92) 0%, rgba(8, 9, 12, 0.78) 28%, rgba(8, 9, 12, 0.35) 44%, rgba(8, 9, 12, 0) 56%);
+          linear-gradient(180deg, rgba(8, 9, 12, 0.5) 0%, rgba(8, 9, 12, 0.42) 28%, rgba(8, 9, 12, 0.19) 44%, rgba(8, 9, 12, 0) 56%);
       }
       #progress {
         position: absolute;
@@ -170,10 +171,10 @@
       }
       .legend .dot {
         flex: none;
-        width: 30px;
-        height: 30px;
+        width: 24px;
+        height: 24px;
         border-radius: 50%;
-        border: 4px solid #fff;
+        border: 3px solid #fff;
       }
 
       /* ---------- right column: body map ---------- */
@@ -184,7 +185,7 @@
         width: 284px;
         height: 420px;
         border-radius: 28px;
-        background: rgba(10, 11, 14, 0.82);
+        background: rgba(10, 11, 14, 0.5);
         border: 2px solid rgba(255, 255, 255, 0.14);
       }
       .map svg {
@@ -221,7 +222,7 @@
         width: 320px;
         height: 330px;
         border-radius: 28px;
-        background: rgba(10, 11, 14, 0.86);
+        background: rgba(10, 11, 14, 0.5);
         overflow: hidden;
       }
       .wrist svg {
@@ -256,13 +257,13 @@
         align-items: flex-start;
         border-radius: 22px;
         padding: 18px 24px;
-        background: rgba(10, 11, 14, 0.9);
+        background: rgba(10, 11, 14, 0.5);
         border-left: 12px solid var(--green);
       }
       #wr-note svg {
         flex: none;
-        width: 52px;
-        height: 52px;
+        width: 42px;
+        height: 42px;
         margin-top: 2px;
       }
     </style>
@@ -343,7 +344,7 @@
             <path d="M150 206 L262 210" stroke="#e8c4a0" stroke-width="30" stroke-linecap="round" />
             <path id="bad-arc" d="M150 150 A56 56 0 0 0 206 206" fill="none" stroke="#ff4d4d" stroke-width="7" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100" />
             <circle cx="150" cy="204" r="16" fill="#ff4d4d" stroke="#fff" stroke-width="4" />
-            <text x="192" y="162" fill="#ff4d4d" font-family="Montserrat" font-weight="900" font-size="40">90°</text>
+            <text x="192" y="162" fill="#ff4d4d" font-family="Montserrat" font-weight="900" font-size="32">90°</text>
           </svg>
           <div class="chip" style="background: var(--red); color: #fff">Tapak tangan rata</div>
         </div>
@@ -358,7 +359,7 @@
             <path d="M150 40 L150 150" stroke="#e8c4a0" stroke-width="40" stroke-linecap="round" />
             <path id="good-line" d="M150 26 L150 230" stroke="#22c55e" stroke-width="5" stroke-dasharray="12 10" />
             <circle cx="150" cy="156" r="16" fill="#22c55e" stroke="#fff" stroke-width="4" />
-            <text x="6" y="102" fill="#22c55e" font-family="Montserrat" font-weight="900" font-size="40">LURUS</text>
+            <text x="6" y="102" fill="#22c55e" font-family="Montserrat" font-weight="900" font-size="32">LURUS</text>
           </svg>
           <div class="chip" style="background: var(--green); color: #052e14">Pegang dumbbell</div>
         </div>
