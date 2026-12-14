@@ -248,7 +248,7 @@
       /* ---------- rep counter ---------- */
       .counter {
         position: absolute;
-        left: 604px;
+        left: 398px; /* centred: (1080 − 284) / 2 */
         top: 740px;
         width: 284px;
         display: flex;
@@ -581,11 +581,12 @@
       };
       // squat + front raise: bottoms detected from the footage
       counterRun("cnt1", 0.6, [1.0, 2.57, 4.13, 5.73, 7.33, 8.93, 10.53, 12.17]);
-      tl.to("#cnt1", { x: 400, duration: 0.25, ease: "power3.in" }, 12.45);
+      tl.to("#cnt1", { opacity: 0, scale: 0.8, duration: 0.25, ease: "power3.in" }, 12.45);
       // push up: counter appears once he is in position; bottoms detected from the footage
       counterRun("cnt2", 15.6, [16.96, 18.53, 20.16, 21.8, 23.46, 25.13]);
-      // during the wrist section the cards need the middle band, so the counter moves up to the top-right
-      tl.to("#cnt2", { y: -440, duration: 0.4, ease: "power3.inOut" }, 19.1);
+      // during the wrist section the cards need the middle band: the counter stays centred and moves up
+      // into the gap between the headline and the wrist cards
+      tl.to("#cnt2", { y: -295, duration: 0.4, ease: "power3.inOut" }, 19.1);
 
       window.__timelines["main"] = tl;
       tl.seek(0);
