@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Anton";
+        src: url("assets/fonts/anton.woff2") format("woff2");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat.woff2") format("woff2");
+        font-weight: 100 900;
+      }
+      /* Typography scale (repo CLAUDE.md): headline 100 · sub-headline 47 · caption 40 · number 64 · chip/label 19 */
+      :root {
+        --ground: #0d0f12;
+        --ink: #ffffff;
+        --gold: #ffd23f;
+        --red: #ff4d4d;
+        --green: #22c55e;
+        /* latest format (from v7): text 65/31/26/12, number 41; every block sits 192 px (10% of the
+           frame) lower than v7 on request, except the rep counter */
+        --fs-headline: 65px;
+        --fs-sub: 31px;
+        --fs-caption: 26px;
+        --fs-chip: 12px;
+        --fs-number: 41px; /* 64 px number role, scaled by the same −20% / −10% / −10% */
+        --font-display: "Anton", sans-serif;
+        --font-body: "Montserrat", sans-serif;
+        /* muscle colours (legend dots use the same values) */
+        --m-quad: #ffd23f;
+        --m-glute: #ff8fb1;
+        --m-ham: #ff9f43;
+        --m-delt: #5ab4f0;
+        --m-core: #8fe3b4;
+        --m-chest: #ff5d5d;
+        --m-tri: #b48cff;
+        --m-low: #4fd1c5;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ground);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        font-family: var(--font-body);
+        color: var(--ink);
+      }
+
+      /* ---------- type roles ---------- */
+      .h {
+        font-family: var(--font-display);
+        font-size: var(--fs-headline);
+        text-transform: uppercase;
+        line-height: 1;
+        letter-spacing: 0.01em;
+        -webkit-text-stroke: 3px #000;
+        paint-order: stroke fill;
+        text-shadow:
+          0 6px 0 rgba(0, 0, 0, 0.55),
+          0 0 30px rgba(0, 0, 0, 0.45);
+      }
+      .sub {
+        font-family: var(--font-body);
+        font-size: var(--fs-sub);
+        font-weight: 900;
+        line-height: 1.15;
+        text-transform: uppercase;
+        letter-spacing: 0.02em;
+      }
+      .cap {
+        font-family: var(--font-body);
+        font-size: var(--fs-caption);
+        font-weight: 800;
+        line-height: 1.25;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        font-family: var(--font-body);
+        font-size: var(--fs-chip);
+        font-weight: 900;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 9px 16px;
+        border-radius: 999px;
+        line-height: 1;
+        white-space: nowrap;
+      }
+
+      /* ---------- footage ---------- */
+      #v-main {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+        z-index: 1;
+      }
+      .shade {
+        position: absolute;
+        inset: 0;
+        z-index: 5;
+        background:
+          linear-gradient(180deg, rgba(8, 9, 12, 0.5) 0%, rgba(8, 9, 12, 0.42) 28%, rgba(8, 9, 12, 0.19) 44%, rgba(8, 9, 12, 0) 56%);
+      }
+      #progress {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 12px;
+        z-index: 50;
+        background: rgba(255, 255, 255, 0.18);
+      }
+      #progress-fill {
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(90deg, var(--m-delt), var(--m-quad));
+        transform-origin: 0 50%;
+        transform: scaleX(0);
+      }
+      .layer {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+      }
+
+      /* ---------- left column: title + legend ---------- */
+      .col {
+        position: absolute;
+        left: 120px;
+        top: 492px; /* v7 300 + 192 */
+        width: 478px;
+      }
+      .col .chip.k {
+        background: var(--gold);
+        color: #111;
+      }
+      .col .h {
+        margin-top: 14px;
+      }
+      .col .sub {
+        margin-top: 10px;
+        color: var(--gold);
+      }
+      .plan {
+        margin-top: 16px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .plan .p {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(10, 11, 14, 0.5);
+        border-radius: 14px;
+        padding: 8px 14px;
+        white-space: nowrap;
+      }
+      .plan .p b {
+        color: var(--gold);
+      }
+      .plan .rest {
+        border: 3px solid var(--gold);
+      }
+      .plan .sw {
+        width: 30px;
+        height: 30px;
+      }
+      .plan .sw .hand {
+        transform-origin: 12px 13.5px;
+      }
+      .legend {
+        margin-top: 22px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .legend .row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .legend .dot {
+        flex: none;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 3px solid #fff;
+      }
+
+      /* ---------- right column: body map ---------- */
+      .map {
+        position: absolute;
+        left: 604px;
+        top: 492px; /* v7 300 + 192 */
+        width: 284px;
+        height: 420px;
+        border-radius: 28px;
+        background: rgba(10, 11, 14, 0.5);
+        border: 2px solid rgba(255, 255, 255, 0.14);
+      }
+      .map svg {
+        position: absolute;
+        top: 22px;
+        width: 128px;
+        height: 320px;
+        overflow: visible;
+      }
+      .map .front {
+        left: 8px;
+      }
+      .map .back {
+        left: 148px;
+      }
+      .map .lbl {
+        position: absolute;
+        top: 362px;
+        width: 142px;
+        display: flex;
+        justify-content: center;
+      }
+      .map .lbl .chip {
+        background: rgba(255, 255, 255, 0.14);
+        color: #fff;
+        padding: 9px 10px;
+        letter-spacing: 0.06em;
+      }
+
+      /* ---------- rep counter ---------- */
+      .counter {
+        position: absolute;
+        left: 398px; /* bottom-centre, same spot in every scene: (1080 − 284) / 2 */
+        top: 1166px; /* bottom edge ≈ 1244, just inside the 1248 px social safe line */
+        width: 284px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        border-radius: 22px;
+        padding: 12px 18px;
+        background: rgba(10, 11, 14, 0.5);
+        border: 3px solid var(--gold);
+        z-index: 21;
+      }
+      .counter .chip {
+        background: var(--gold);
+        color: #111;
+      }
+      .counter .num {
+        position: relative;
+        width: 70px;
+        height: 50px;
+      }
+      .counter .n {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: var(--fs-number);
+        line-height: 1;
+        color: var(--gold);
+        opacity: 0;
+      }
+
+      /* ---------- wrist card ---------- */
+      .wrist {
+        position: absolute;
+        top: 732px; /* v7 540 + 192 */
+        width: 320px;
+        height: 280px; /* shorter than v7 so the note clears the rep counter */
+        border-radius: 28px;
+        background: rgba(10, 11, 14, 0.5);
+        overflow: hidden;
+      }
+      .wrist svg {
+        position: absolute;
+        left: 28px;
+        top: 14px;
+        width: 264px;
+        height: 220px;
+        overflow: visible;
+      }
+      .wrist .chip {
+        position: absolute;
+        left: 50%;
+        bottom: 18px;
+        transform: translateX(-50%);
+      }
+      #wr-bad {
+        left: 120px;
+        border: 4px solid var(--red);
+      }
+      #wr-good {
+        left: 460px;
+        border: 4px solid var(--green);
+      }
+      #wr-note,
+      #tip-note {
+        position: absolute;
+        left: 120px;
+        top: 1026px; /* below the cards, ends above the rep counter at 1166 */
+        width: 660px;
+        display: flex;
+        gap: 18px;
+        align-items: flex-start;
+        border-radius: 22px;
+        padding: 18px 24px;
+        background: rgba(10, 11, 14, 0.5);
+        border-left: 12px solid var(--green);
+      }
+      #tip-note {
+        border-left-color: var(--gold);
+      }
+      #tip-arrow {
+        position: absolute;
+        left: 426px;
+        top: 850px;
+        width: 48px;
+        height: 48px;
+        z-index: 2;
+      }
+      #st-1 {
+        left: 120px;
+        border: 4px solid var(--gold);
+      }
+      #st-2 {
+        left: 460px;
+        border: 4px solid var(--green);
+      }
+      #wr-note svg,
+      #tip-note svg {
+        flex: none;
+        width: 34px;
+        height: 34px;
+        margin-top: 2px;
+      }
+    </style>
+  </head>
+  <body>
+    <svg width="0" height="0" style="position: absolute">
+      <defs>
+        <symbol id="i-check" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="11" fill="#22c55e" />
+          <path d="M6.5 12.5l3.6 3.6 7.4-8" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+        </symbol>
+        <symbol id="i-bulb" viewBox="0 0 24 24">
+          <circle cx="12" cy="12" r="11" fill="#ffd23f" />
+          <path d="M12 6.5a4 4 0 0 0-2.3 7.3V15.5h4.6v-1.7A4 4 0 0 0 12 6.5zM10.2 17.2h3.6" fill="none" stroke="#111" stroke-width="1.8" stroke-linecap="round" />
+        </symbol>
+        <symbol id="i-sw" viewBox="0 0 24 24">
+          <circle cx="12" cy="13.5" r="8.5" fill="none" stroke="#ffd23f" stroke-width="2.4" />
+          <path d="M9.5 2.5h5M12 2.5v2.5" stroke="#ffd23f" stroke-width="2.4" stroke-linecap="round" />
+        </symbol>
+      </defs>
+    </svg>
+
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30.06" data-width="1080" data-height="1920">
+      <!-- Original footage, kept whole (infographic-only edit) -->
+      <video id="v-main" class="clip" src="assets/media/main.mp4" data-start="0" data-duration="30.06" data-media-start="0" data-track-index="0" muted playsinline></video>
+      <div class="shade"></div>
+
+      <!-- ===================== EXERCISE 1: push up 0–7.2 ===================== -->
+      <div id="ex1" class="layer clip" data-start="0" data-duration="7.2" data-track-index="2">
+        <div class="col">
+          <div class="chip k">Latihan 1/2</div>
+          <div class="h">Push up</div>
+          <div class="sub">Pegang dumbbell</div>
+          <div class="plan">
+            <div class="cap p"><b>10</b> kali × <b>4</b> set</div>
+            <div class="cap p rest"><svg class="sw" viewBox="0 0 24 24"><use href="#i-sw" /><path class="hand" d="M12 13.5V8.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" /></svg>Rehat <b>1 minit</b></div>
+          </div>
+          <div class="legend">
+            <div class="row cap" data-m="chest"><span class="dot" style="background: var(--m-chest)"></span>Dada</div>
+            <div class="row cap" data-m="delt"><span class="dot" style="background: var(--m-delt)"></span>Bahu depan</div>
+            <div class="row cap" data-m="tri"><span class="dot" style="background: var(--m-tri)"></span>Trisep</div>
+            <div class="row cap" data-m="core"><span class="dot" style="background: var(--m-core)"></span>Core</div>
+          </div>
+        </div>
+        <div class="map" id="map1">
+          <svg class="front" data-view="front" data-active="chest,delt,core" viewBox="0 0 200 470"></svg>
+          <svg class="back" data-view="back" data-active="tri" viewBox="0 0 200 470"></svg>
+          <div class="lbl" style="left: 0"><div class="chip">Depan</div></div>
+          <div class="lbl" style="left: 142px"><div class="chip">Belakang</div></div>
+        </div>
+      </div>
+
+      <!-- ===================== WHY DUMBBELLS FOR PUSH UP 7.2–13.15 ===================== -->
+      <div id="wr" class="layer clip" data-start="7.2" data-duration="5.95" data-track-index="2">
+        <div class="col" style="width: 768px">
+          <div class="chip k">Kelebihan pegang dumbbell</div>
+          <div class="h" style="color: var(--gold)">Jaga pergelangan</div>
+        </div>
+        <div class="wrist" id="wr-bad">
+          <svg viewBox="0 0 300 250">
+            <line x1="20" y1="222" x2="280" y2="222" stroke="rgba(255,255,255,0.45)" stroke-width="6" stroke-linecap="round" />
+            <!-- forearm leaning over a flat palm: wrist bent back ~90° -->
+            <path d="M150 40 L150 196" stroke="#e8c4a0" stroke-width="40" stroke-linecap="round" />
+            <path d="M150 206 L262 210" stroke="#e8c4a0" stroke-width="30" stroke-linecap="round" />
+            <path id="bad-arc" d="M150 150 A56 56 0 0 0 206 206" fill="none" stroke="#ff4d4d" stroke-width="7" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100" />
+            <circle cx="150" cy="204" r="16" fill="#ff4d4d" stroke="#fff" stroke-width="4" />
+            <text x="192" y="162" fill="#ff4d4d" font-family="Montserrat" font-weight="900" font-size="26">90°</text>
+          </svg>
+          <div class="chip" style="background: var(--red); color: #fff">Tapak tangan rata</div>
+        </div>
+        <div class="wrist" id="wr-good">
+          <svg viewBox="0 0 300 250">
+            <line x1="20" y1="222" x2="280" y2="222" stroke="rgba(255,255,255,0.45)" stroke-width="6" stroke-linecap="round" />
+            <!-- dumbbell on the floor, fist on the handle, forearm straight above -->
+            <polygon points="60,176 82,164 104,176 104,206 82,218 60,206" fill="#8fe3b4" stroke="#fff" stroke-width="4" />
+            <polygon points="196,176 218,164 240,176 240,206 218,218 196,206" fill="#8fe3b4" stroke="#fff" stroke-width="4" />
+            <rect x="104" y="184" width="92" height="14" fill="#8fe3b4" />
+            <rect x="122" y="160" width="56" height="58" rx="16" fill="#e8c4a0" />
+            <path d="M150 40 L150 150" stroke="#e8c4a0" stroke-width="40" stroke-linecap="round" />
+            <path id="good-line" d="M150 26 L150 230" stroke="#22c55e" stroke-width="5" stroke-dasharray="12 10" />
+            <circle cx="150" cy="156" r="16" fill="#22c55e" stroke="#fff" stroke-width="4" />
+            <text x="6" y="102" fill="#22c55e" font-family="Montserrat" font-weight="900" font-size="26">LURUS</text>
+          </svg>
+          <div class="chip" style="background: var(--green); color: #052e14">Pegang dumbbell</div>
+        </div>
+        <div id="wr-note" class="cap"><svg><use href="#i-check" /></svg><div>Pergelangan kekal lurus, kurang tekanan &amp; kurang risiko sakit lepas workout</div></div>
+      </div>
+
+      <!-- ===================== EXERCISE 2: deadlift 13.15–21.6 ===================== -->
+      <div id="ex2" class="layer clip" data-start="13.15" data-duration="8.45" data-track-index="2">
+        <div class="col">
+          <div class="chip k">Latihan 2/2</div>
+          <div class="h">Deadlift</div>
+          <div class="plan">
+            <div class="cap p"><b>10</b> kali × <b>4</b> set</div>
+            <div class="cap p rest"><svg class="sw" viewBox="0 0 24 24"><use href="#i-sw" /><path class="hand" d="M12 13.5V8.6" stroke="#fff" stroke-width="2.4" stroke-linecap="round" /></svg>Rehat <b>1 minit</b></div>
+          </div>
+          <div class="legend">
+            <div class="row cap" data-m="ham"><span class="dot" style="background: var(--m-ham)"></span>Peha belakang</div>
+            <div class="row cap" data-m="glute"><span class="dot" style="background: var(--m-glute)"></span>Punggung</div>
+            <div class="row cap" data-m="low"><span class="dot" style="background: var(--m-low)"></span>Belakang bawah</div>
+            <div class="row cap" data-m="core"><span class="dot" style="background: var(--m-core)"></span>Core</div>
+          </div>
+        </div>
+        <div class="map" id="map2">
+          <svg class="front" data-view="front" data-active="core" viewBox="0 0 200 470"></svg>
+          <svg class="back" data-view="back" data-active="low,glute,ham" viewBox="0 0 200 470"></svg>
+          <div class="lbl" style="left: 0"><div class="chip">Depan</div></div>
+          <div class="lbl" style="left: 142px"><div class="chip">Belakang</div></div>
+        </div>
+      </div>
+
+      <!-- ===================== DEADLIFT TIP: start with half squat 21.6–30.06 ===================== -->
+      <div id="tip" class="layer clip" data-start="21.6" data-duration="8.46" data-track-index="2">
+        <div class="col" style="width: 768px">
+          <div class="chip k">Tip pemula</div>
+          <div class="h" style="color: var(--gold)">Mula dengan half squat</div>
+        </div>
+        <div class="wrist" id="st-1">
+          <svg viewBox="0 0 300 250">
+            <line x1="20" y1="226" x2="280" y2="226" stroke="rgba(255,255,255,0.45)" stroke-width="6" stroke-linecap="round" />
+            <!-- half squat: torso upright, knees bent part-way, dumbbells at the sides -->
+            <circle cx="150" cy="38" r="18" fill="#fff" />
+            <path d="M148 64 L142 140" stroke="#fff" stroke-width="22" stroke-linecap="round" />
+            <path d="M142 140 L184 178 L158 224" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M150 72 L154 140" stroke="#e8c4a0" stroke-width="12" stroke-linecap="round" />
+            <rect x="136" y="138" width="38" height="16" rx="6" fill="#8fe3b4" />
+            <path id="hs-arc" d="M142 120 A40 40 0 0 1 176 158" fill="none" stroke="#ffd23f" stroke-width="6" stroke-linecap="round" stroke-dasharray="70" stroke-dashoffset="70" />
+          </svg>
+          <div class="chip" style="background: var(--gold); color: #111">1 · Half squat</div>
+        </div>
+        <svg id="tip-arrow" viewBox="0 0 48 48"><circle cx="24" cy="24" r="22" fill="#ffd23f" stroke="#fff" stroke-width="3" /><path d="M15 24h17M25 16l8 8-8 8" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" /></svg>
+        <div class="wrist" id="st-2">
+          <svg viewBox="0 0 300 250">
+            <line x1="20" y1="226" x2="280" y2="226" stroke="rgba(255,255,255,0.45)" stroke-width="6" stroke-linecap="round" />
+            <!-- deadlift: hip hinge, flat back, dumbbells near the shins -->
+            <circle cx="214" cy="86" r="18" fill="#fff" />
+            <path d="M110 136 L192 100" stroke="#fff" stroke-width="22" stroke-linecap="round" />
+            <path d="M110 136 L138 180 L128 224" fill="none" stroke="#fff" stroke-width="18" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M186 106 L180 182" stroke="#e8c4a0" stroke-width="12" stroke-linecap="round" />
+            <rect x="160" y="180" width="38" height="16" rx="6" fill="#8fe3b4" />
+            <path id="dl-line" d="M96 142 L206 94" stroke="#22c55e" stroke-width="5" stroke-dasharray="12 10" />
+          </svg>
+          <div class="chip" style="background: var(--green); color: #052e14">2 · Deadlift</div>
+        </div>
+        <div id="tip-note" class="cap"><svg><use href="#i-bulb" /></svg><div>Belum biasa? Mula dengan half squat dulu, kemudian naik ke deadlift</div></div>
+      </div>
+
+      <!-- ===================== REP COUNTERS: bottom-centre, same spot in every scene ===================== -->
+      <div id="cntPwrap" class="layer clip" data-start="0" data-duration="13.15" data-track-index="3">
+        <div class="counter" id="cntP"><div class="chip">Reps lagi</div><div class="num"><span class="n" id="cntP-n10">10</span><span class="n" id="cntP-n9">9</span><span class="n" id="cntP-n8">8</span><span class="n" id="cntP-n7">7</span><span class="n" id="cntP-n6">6</span><span class="n" id="cntP-n5">5</span><span class="n" id="cntP-n4">4</span></div></div>
+      </div>
+      <div id="cntDwrap" class="layer clip" data-start="13.15" data-duration="16.91" data-track-index="3">
+        <div class="counter" id="cntD"><div class="chip">Reps lagi</div><div class="num"><span class="n" id="cntD-n10">10</span><span class="n" id="cntD-n9">9</span><span class="n" id="cntD-n8">8</span><span class="n" id="cntD-n7">7</span><span class="n" id="cntD-n6">6</span><span class="n" id="cntD-n5">5</span><span class="n" id="cntD-n4">4</span><span class="n" id="cntD-n3">3</span><span class="n" id="cntD-n2">2</span><span class="n" id="cntD-n1">1</span></div></div>
+      </div>
+
+      <div id="progress"><div id="progress-fill"></div></div>
+
+      <!-- ===================== SFX (subtle reveal pops only) ===================== -->
+      <audio id="s-w1" src="assets/sfx/whoosh.wav" data-start="0.05" data-duration="0.45" data-volume="0.35" data-track-index="11"></audio>
+      <audio id="s-p1" src="assets/sfx/pop.wav" data-start="0.9" data-duration="0.12" data-volume="0.35" data-track-index="12"></audio>
+      <audio id="s-p2" src="assets/sfx/pop.wav" data-start="1.25" data-duration="0.12" data-volume="0.35" data-track-index="12"></audio>
+      <audio id="s-p3" src="assets/sfx/pop.wav" data-start="1.6" data-duration="0.12" data-volume="0.35" data-track-index="12"></audio>
+      <audio id="s-p4" src="assets/sfx/pop.wav" data-start="1.95" data-duration="0.12" data-volume="0.35" data-track-index="12"></audio>
+      <audio id="s-w2" src="assets/sfx/whoosh.wav" data-start="7.1" data-duration="0.45" data-volume="0.35" data-track-index="11"></audio>
+      <audio id="s-p5" src="assets/sfx/pop.wav" data-start="8.1" data-duration="0.12" data-volume="0.35" data-track-index="12"></audio>
+      <audio id="s-d1" src="assets/sfx/ding.wav" data-start="8.9" data-duration="1.0" data-volume="0.3" data-track-index="13"></audio>
+      <audio id="s-w3" src="assets/sfx/whoosh.wav" data-start="13.05" data-duration="0.45" data-volume="0.35" data-track-index="11"></audio>
+      <audio id="s-p6" src="assets/sfx/pop.wav" data-start="14.05" data-duration="0.12" data-volume="0.35" data-track-index="12"></audio>
+      <audio id="s-p7" src="assets/sfx/pop.wav" data-start="14.4" data-duration="0.12" data-volume="0.35" data-track-index="12"></audio>
+      <audio id="s-p8" src="assets/sfx/pop.wav" data-start="14.75" data-duration="0.12" data-volume="0.35" data-track-index="12"></audio>
+      <audio id="s-p9" src="assets/sfx/pop.wav" data-start="15.1" data-duration="0.12" data-volume="0.35" data-track-index="12"></audio>
+      <audio id="s-w4" src="assets/sfx/whoosh.wav" data-start="21.5" data-duration="0.45" data-volume="0.35" data-track-index="11"></audio>
+      <audio id="s-p10" src="assets/sfx/pop.wav" data-start="22.4" data-duration="0.12" data-volume="0.35" data-track-index="12"></audio>
+      <audio id="s-d2" src="assets/sfx/ding.wav" data-start="23.2" data-duration="1.0" data-volume="0.3" data-track-index="13"></audio>
+    </div>
+
+    <script>
+      // ---------- body map builder (deterministic; runs once at load) ----------
+      const COL = {
+        quad: "var(--m-quad)", glute: "var(--m-glute)", ham: "var(--m-ham)", delt: "var(--m-delt)",
+        core: "var(--m-core)", chest: "var(--m-chest)", tri: "var(--m-tri)", low: "var(--m-low)",
+      };
+      const BASE = "#3a414d";
+      const SIL = `
+        <circle cx="100" cy="40" r="25" fill="${BASE}" />
+        <rect x="89" y="60" width="22" height="22" rx="6" fill="${BASE}" />
+        <path d="M42 90 Q100 74 158 90 L150 175 Q140 232 144 266 L56 266 Q60 232 50 175 Z" fill="${BASE}" />
+        <path d="M44 96 L28 192 L22 282" fill="none" stroke="${BASE}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M156 96 L172 192 L178 282" fill="none" stroke="${BASE}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M80 262 L74 372 L74 452" fill="none" stroke="${BASE}" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M120 262 L126 372 L126 452" fill="none" stroke="${BASE}" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" />`;
+      const MUSCLES = {
+        front: {
+          delt: `<ellipse cx="46" cy="101" rx="17" ry="21" /><ellipse cx="154" cy="101" rx="17" ry="21" />`,
+          chest: `<path d="M58 104 Q99 94 98 110 L98 142 Q74 150 58 136 Z" /><path d="M142 104 Q101 94 102 110 L102 142 Q126 150 142 136 Z" />`,
+          core: `<rect x="83" y="150" width="34" height="96" rx="12" />`,
+          quad: `<ellipse cx="78" cy="318" rx="20" ry="48" /><ellipse cx="122" cy="318" rx="20" ry="48" />`,
+        },
+        back: {
+          tri: `<ellipse cx="33" cy="150" rx="12" ry="32" transform="rotate(-9 33 150)" /><ellipse cx="167" cy="150" rx="12" ry="32" transform="rotate(9 167 150)" />`,
+          glute: `<ellipse cx="80" cy="268" rx="23" ry="22" /><ellipse cx="120" cy="268" rx="23" ry="22" />`,
+          ham: `<ellipse cx="77" cy="332" rx="17" ry="40" /><ellipse cx="123" cy="332" rx="17" ry="40" />`,
+        },
+      };
+      MUSCLES.back.low = `<rect x="83" y="176" width="14" height="74" rx="7" /><rect x="103" y="176" width="14" height="74" rx="7" />`;
+      document.querySelectorAll(".map svg").forEach((svg) => {
+        const view = svg.dataset.view;
+        const active = svg.dataset.active.split(",");
+        const mapId = svg.closest(".map").id;
+        let html = SIL;
+        active.forEach((m) => {
+          html += `<g class="mus" id="${mapId}-${view}-${m}" data-m="${m}" fill="${COL[m]}" stroke="#fff" stroke-width="3">${MUSCLES[view][m]}</g>`;
+        });
+        svg.innerHTML = html;
+      });
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      const D = 30.06;
+      tl.fromTo("#progress-fill", { scaleX: 0 }, { scaleX: 1, duration: D, ease: "none" }, 0);
+
+      const bump = (sel, t, amt = 1.08) =>
+        tl.fromTo(sel, { scale: amt }, { scale: 1, duration: 0.3, ease: "power2.out", immediateRender: false }, t);
+
+      // section reveal: chip, headline, plan pills, map card, then each legend row lights its muscle
+      const reveal = (id, t, mapId) => {
+        const m = "#" + id;
+        tl.fromTo(m + " .chip.k", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, t);
+        tl.fromTo(m + " .h", { x: -600, opacity: 0, skewX: 10 }, { x: 0, opacity: 1, skewX: 0, duration: 0.35, ease: "power4.out", stagger: 0.12 }, t + 0.08);
+        tl.fromTo(m + " .sub", { y: 20, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25 }, t + 0.35);
+        tl.fromTo(m + " .plan .p", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 0.28, ease: "power3.out", stagger: 0.12 }, t + 0.5);
+        tl.fromTo(m + " .plan .hand", { rotation: 0, svgOrigin: "12 13.5" }, { rotation: 360 * 3, svgOrigin: "12 13.5", duration: 6, ease: "none" }, t + 0.6);
+        tl.fromTo("#" + mapId, { x: 340, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power3.out" }, t + 0.25);
+        tl.fromTo("#" + mapId + " .mus", { opacity: 0 }, { opacity: 0, duration: 0.01 }, t);
+        const rows = document.querySelectorAll(m + " .legend .row");
+        rows.forEach((row, i) => {
+          const at = t + 0.85 + i * 0.35;
+          tl.fromTo(row, { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.28, ease: "power3.out" }, at);
+          tl.to("#" + mapId + " .mus[data-m='" + row.dataset.m + "']", { opacity: 1, duration: 0.25 }, at);
+        });
+      };
+      // every rep bottom: all worked muscles flash bright, legend dots pulse
+      const repPulse = (mapId, legendSel, times) => {
+        times.forEach((t) => {
+          tl.fromTo("#" + mapId + " .mus", { opacity: 0.55 }, { opacity: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, t);
+          tl.fromTo(legendSel + " .dot", { scale: 1.35 }, { scale: 1, duration: 0.35, ease: "power2.out", immediateRender: false }, t);
+        });
+      };
+      // two side-by-side comparison cards + note
+      const cards = (id, t, a, b, note) => {
+        const m = "#" + id;
+        tl.fromTo(m + " .chip.k", { y: -30, opacity: 0 }, { y: 0, opacity: 1, duration: 0.25, ease: "back.out(2)" }, t + 0.02);
+        tl.fromTo(m + " .h", { x: -600, opacity: 0, skewX: 10 }, { x: 0, opacity: 1, skewX: 0, duration: 0.35, ease: "power4.out" }, t + 0.1);
+        tl.fromTo(a, { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, t + 0.6);
+        tl.fromTo(b, { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.35, ease: "power3.out" }, t + 1.65);
+        bump(b, t + 2.0, 1.06);
+        tl.fromTo(note, { x: -700, opacity: 0 }, { x: 0, opacity: 1, duration: 0.4, ease: "power4.out" }, t + 2.7);
+        tl.fromTo(note + " svg", { scale: 0 }, { scale: 1, duration: 0.3, ease: "back.out(3)" }, t + 2.95);
+      };
+
+      // ---------- EXERCISE 1: push up (0–7.2) ----------
+      reveal("ex1", 0.05, "map1");
+      repPulse("map1", "#ex1", [4.23, 5.8]);
+      tl.to("#ex1 .col", { x: -700, duration: 0.25, ease: "power3.in" }, 6.92);
+      tl.to("#map1", { x: 400, duration: 0.25, ease: "power3.in" }, 6.92);
+
+      // ---------- WHY DUMBBELLS (wrist) 7.2–13.15 ----------
+      cards("wr", 7.2, "#wr-bad", "#wr-good", "#wr-note");
+      tl.fromTo("#bad-arc", { attr: { "stroke-dashoffset": 100 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.out" }, 7.95);
+      tl.fromTo("#wr-bad", { x: 0 }, { keyframes: [{ x: -8 }, { x: 8 }, { x: -5 }, { x: 0 }], duration: 0.3, ease: "none", immediateRender: false }, 8.45);
+      tl.fromTo("#good-line", { opacity: 0 }, { opacity: 1, duration: 0.3, repeat: 5, yoyo: true }, 9.2);
+      tl.to("#wr .col, #wr-note", { x: -800, duration: 0.25, ease: "power3.in" }, 12.88);
+      tl.to("#wr-bad, #wr-good", { y: 120, opacity: 0, duration: 0.25, ease: "power3.in" }, 12.88);
+
+      // ---------- EXERCISE 2: deadlift (13.15–21.6) ----------
+      reveal("ex2", 13.2, "map2");
+      repPulse("map2", "#ex2", [16.35, 18.25, 20.12]);
+      tl.to("#ex2 .col", { x: -700, duration: 0.25, ease: "power3.in" }, 21.32);
+      tl.to("#map2", { x: 400, duration: 0.25, ease: "power3.in" }, 21.32);
+
+      // ---------- DEADLIFT TIP: half squat first (21.6–30.06) ----------
+      cards("tip", 21.6, "#st-1", "#st-2", "#tip-note");
+      tl.fromTo("#hs-arc", { attr: { "stroke-dashoffset": 70 } }, { attr: { "stroke-dashoffset": 0 }, duration: 0.5, ease: "power2.out" }, 22.3);
+      tl.fromTo("#tip-arrow", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(3)" }, 23.0);
+      tl.fromTo("#tip-arrow", { x: 0 }, { x: 8, duration: 0.35, repeat: 9, yoyo: true, ease: "sine.inOut", immediateRender: false }, 23.4);
+      tl.fromTo("#dl-line", { opacity: 0 }, { opacity: 1, duration: 0.3, repeat: 5, yoyo: true }, 23.6);
+
+      // ---------- rep counters: start at 10, drop one at the bottom of every rep ----------
+      const counterRun = (cid, showAt, reps) => {
+        const c = "#" + cid;
+        tl.fromTo(c, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.4)" }, showAt);
+        tl.fromTo(c + "-n10", { opacity: 0 }, { opacity: 1, duration: 0.01, immediateRender: false }, showAt);
+        let prev = 10;
+        reps.forEach((rt) => {
+          const cur = prev - 1;
+          tl.set(c + "-n" + prev, { opacity: 0 }, rt);
+          tl.set(c + "-n" + cur, { opacity: 1 }, rt);
+          tl.fromTo(c + "-n" + cur, { scale: 1.6, y: -8 }, { scale: 1, y: 0, duration: 0.3, ease: "back.out(3)", immediateRender: false }, rt);
+          tl.fromTo(c, { scale: 1.08 }, { scale: 1, duration: 0.25, ease: "power2.out", immediateRender: false }, rt);
+          prev = cur;
+        });
+      };
+      // push up: counter appears once he is in position (3.5 s); bottoms detected from the footage
+      counterRun("cntP", 3.5, [4.23, 5.8, 7.43, 9.07, 10.7, 12.4]);
+      tl.to("#cntP", { opacity: 0, scale: 0.8, duration: 0.2, ease: "power3.in" }, 12.92);
+      // deadlift: bottoms detected from the footage
+      counterRun("cntD", 13.6, [14.52, 16.35, 18.25, 20.12, 21.98, 23.75, 25.48, 27.18, 28.95]);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
