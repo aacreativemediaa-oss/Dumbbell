@@ -22,11 +22,12 @@
         --gold: #ffd23f;
         --red: #ff4d4d;
         --green: #22c55e;
-        /* this video only, on request: text −20%, then a further −10% (100/47/40/19 → 80/38/32/15 → 72/34/29/13.5) */
-        --fs-headline: 72px;
-        --fs-sub: 34px;
-        --fs-caption: 29px;
-        --fs-chip: 13.5px;
+        /* this video only, on request: text −20%, then −10%, then −10% again
+           (100/47/40/19 → 80/38/32/15 → 72/34/29/13.5 → 65/31/26/12) */
+        --fs-headline: 65px;
+        --fs-sub: 31px;
+        --fs-caption: 26px;
+        --fs-chip: 12px;
         --font-display: "Anton", sans-serif;
         --font-body: "Montserrat", sans-serif;
         /* muscle colours (legend dots use the same values) */
@@ -171,8 +172,8 @@
       }
       .legend .dot {
         flex: none;
-        width: 22px;
-        height: 22px;
+        width: 20px;
+        height: 20px;
         border-radius: 50%;
         border: 3px solid #fff;
       }
@@ -262,8 +263,8 @@
       }
       #wr-note svg {
         flex: none;
-        width: 38px;
-        height: 38px;
+        width: 34px;
+        height: 34px;
         margin-top: 2px;
       }
     </style>
@@ -344,7 +345,7 @@
             <path d="M150 206 L262 210" stroke="#e8c4a0" stroke-width="30" stroke-linecap="round" />
             <path id="bad-arc" d="M150 150 A56 56 0 0 0 206 206" fill="none" stroke="#ff4d4d" stroke-width="7" stroke-linecap="round" stroke-dasharray="100" stroke-dashoffset="100" />
             <circle cx="150" cy="204" r="16" fill="#ff4d4d" stroke="#fff" stroke-width="4" />
-            <text x="192" y="162" fill="#ff4d4d" font-family="Montserrat" font-weight="900" font-size="29">90°</text>
+            <text x="192" y="162" fill="#ff4d4d" font-family="Montserrat" font-weight="900" font-size="26">90°</text>
           </svg>
           <div class="chip" style="background: var(--red); color: #fff">Tapak tangan rata</div>
         </div>
@@ -359,7 +360,7 @@
             <path d="M150 40 L150 150" stroke="#e8c4a0" stroke-width="40" stroke-linecap="round" />
             <path id="good-line" d="M150 26 L150 230" stroke="#22c55e" stroke-width="5" stroke-dasharray="12 10" />
             <circle cx="150" cy="156" r="16" fill="#22c55e" stroke="#fff" stroke-width="4" />
-            <text x="6" y="102" fill="#22c55e" font-family="Montserrat" font-weight="900" font-size="29">LURUS</text>
+            <text x="6" y="102" fill="#22c55e" font-family="Montserrat" font-weight="900" font-size="26">LURUS</text>
           </svg>
           <div class="chip" style="background: var(--green); color: #052e14">Pegang dumbbell</div>
         </div>
