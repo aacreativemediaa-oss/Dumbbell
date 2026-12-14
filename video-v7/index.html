@@ -248,8 +248,8 @@
       /* ---------- rep counter ---------- */
       .counter {
         position: absolute;
-        left: 398px; /* centred: (1080 − 284) / 2 */
-        top: 740px;
+        left: 398px; /* bottom-centre, same spot in every scene: (1080 − 284) / 2 */
+        top: 1166px; /* bottom edge ≈ 1244, just inside the 1248 px social safe line */
         width: 284px;
         display: flex;
         align-items: center;
@@ -584,9 +584,6 @@
       tl.to("#cnt1", { opacity: 0, scale: 0.8, duration: 0.25, ease: "power3.in" }, 12.45);
       // push up: counter appears once he is in position; bottoms detected from the footage
       counterRun("cnt2", 15.6, [16.96, 18.53, 20.16, 21.8, 23.46, 25.13]);
-      // during the wrist section the cards need the middle band: the counter stays centred and moves up
-      // into the gap between the headline and the wrist cards
-      tl.to("#cnt2", { y: -295, duration: 0.4, ease: "power3.inOut" }, 19.1);
 
       window.__timelines["main"] = tl;
       tl.seek(0);
