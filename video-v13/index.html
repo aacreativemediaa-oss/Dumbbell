@@ -118,7 +118,7 @@
         position: absolute;
         left: 22px;
         top: 58px;
-        width: 394px;
+        width: 423px;
         height: 258px;
       }
       #p1 .fig {
@@ -135,7 +135,12 @@
         height: 258px;
       }
       #p1 .fig img {
-        filter: saturate(0.55) brightness(0.8);
+        filter: saturate(0.85) brightness(0.95);
+      }
+      #p1 .fig.back,
+      #p1 .fig.back img,
+      #p1 .fig.back svg {
+        width: 225px;
       }
       #p1 .fig .tag {
         position: absolute;
@@ -150,9 +155,9 @@
       }
       #p1 .pills {
         position: absolute;
-        left: 432px;
-        top: 62px;
-        width: 414px;
+        left: 458px;
+        top: 70px;
+        width: 412px;
         display: flex;
         flex-wrap: wrap;
         gap: 14px 12px;
@@ -321,9 +326,12 @@
               </svg>
               <div class="tag"><div class="chip">Depan</div></div>
             </div>
-            <div class="fig" style="left: 200px">
+            <div class="fig back" style="left: 198px">
               <img src="assets/img/otot-belakang.png" alt="" />
-              <svg viewBox="0 0 690 960" id="back-svg"></svg>
+              <svg viewBox="0 0 740 850">
+                <g class="mus" data-m="glute" fill="url(#glow)"><ellipse cx="322" cy="510" rx="66" ry="66" /><ellipse cx="435" cy="510" rx="66" ry="66" /></g>
+                <g class="mus" data-m="ham" fill="url(#glow)"><ellipse cx="322" cy="665" rx="54" ry="96" /><ellipse cx="435" cy="665" rx="54" ry="96" /></g>
+              </svg>
               <div class="tag"><div class="chip">Belakang</div></div>
             </div>
           </div>
