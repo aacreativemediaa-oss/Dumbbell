@@ -113,30 +113,55 @@
         paint-order: stroke fill;
       }
 
-      /* ---------- otot: compact list top-right, clear of the head (x ≤ 600) and of the raised dumbbells (y ≥ 735) ---------- */
-      #p1 {
-        left: 655px;
-        top: 300px;
-        width: 326px;
-        height: auto;
-        padding: 20px 22px 24px;
+      /* ---------- panel 1: muscles on realistic anatomy plates (public domain, Gray's / M. Häggström) ---------- */
+      #p1 .body {
+        position: absolute;
+        left: 22px;
+        top: 58px;
+        width: 423px;
+        height: 258px;
+      }
+      #p1 .fig {
+        position: absolute;
+        top: 0;
+        width: 186px;
+        height: 258px;
+      }
+      #p1 .fig img,
+      #p1 .fig svg {
+        position: absolute;
+        inset: 0;
+        width: 186px;
+        height: 258px;
+      }
+      #p1 .fig img {
+        filter: saturate(0.85) brightness(0.95);
+      }
+      #p1 .fig.back,
+      #p1 .fig.back img,
+      #p1 .fig.back svg {
+        width: 225px;
+      }
+      #p1 .fig .tag {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        display: flex;
+        justify-content: center;
+      }
+      #p1 .fig .tag .chip {
+        padding: 6px 10px;
       }
       #p1 .pills {
-        margin-top: 14px;
+        position: absolute;
+        left: 458px;
+        top: 70px;
+        width: 412px;
         display: flex;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 12px;
-      }
-      #p1 .mpill .sub {
-        margin-left: 10px;
-        font-weight: 800;
-        font-size: 13.5px;
-        letter-spacing: 1.8px;
-        padding: 5px 8px;
-        border-radius: 999px;
-        background: var(--yellow);
-        color: var(--ink);
+        flex-wrap: wrap;
+        gap: 14px 12px;
+        align-content: flex-start;
       }
       .mpill {
         display: inline-flex;
@@ -226,26 +251,44 @@
   </head>
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="19.97" data-width="1080" data-height="1920">
-      <!-- Footage with its own audio untouched (tone-mapped HDR → SDR). 1.0–10.55 s: realistic muscles painted on the model
-           from pose tracking (public-domain anatomy plate), see TRANSKRIP.md -->
-      <video id="v-main" class="clip" src="assets/media/main-otot.mp4" data-start="0" data-duration="19.97" data-media-start="0" data-has-audio="true" data-track-index="0" playsinline></video>
+      <!-- Original footage and its own audio, untouched (only tone-mapped HDR → SDR) -->
+      <video id="v-main" class="clip" src="assets/media/main.mp4" data-start="0" data-duration="19.97" data-media-start="0" data-has-audio="true" data-track-index="0" playsinline></video>
 
-      <!-- ===================== OTOT YANG DILATIH (0.25–10.45): muscles light up on the model, list names them ===================== -->
-      <div id="g1" class="layer clip" data-start="0.25" data-duration="10.2" data-track-index="2">
+      <!-- ===================== PANEL 1: otot yang dilatih (0.25–9.7), realistic anatomy plates ===================== -->
+      <div id="g1" class="layer clip" data-start="0.25" data-duration="9.45" data-track-index="2">
         <div class="panel" id="p1">
           <div class="chip">Otot yang dilatih</div>
+          <div class="body">
+            <div class="fig" style="left: 0">
+              <img src="assets/img/otot-depan.png" alt="" />
+              <svg viewBox="0 0 690 960"><defs><radialGradient id="glow"><stop offset="0" stop-color="#ff3d8b" stop-opacity="0.9" /><stop offset="0.6" stop-color="#ff3d8b" stop-opacity="0.6" /><stop offset="1" stop-color="#ff3d8b" stop-opacity="0" /></radialGradient></defs>
+                <g class="mus" data-m="delt" fill="url(#glow)"><ellipse cx="141" cy="170" rx="62" ry="78" /><ellipse cx="508" cy="138" rx="62" ry="78" /></g>
+                <g class="mus" data-m="core" fill="url(#glow)"><ellipse cx="341" cy="410" rx="72" ry="160" /></g>
+                <g class="mus" data-m="quad" fill="url(#glow)"><ellipse cx="250" cy="750" rx="74" ry="170" /><ellipse cx="430" cy="750" rx="74" ry="170" /></g>
+              </svg>
+              <div class="tag"><div class="chip">Depan</div></div>
+            </div>
+            <div class="fig back" style="left: 198px">
+              <img src="assets/img/otot-belakang.png" alt="" />
+              <svg viewBox="0 0 740 850">
+                <g class="mus" data-m="glute" fill="url(#glow)"><ellipse cx="322" cy="510" rx="66" ry="66" /><ellipse cx="435" cy="510" rx="66" ry="66" /></g>
+                <g class="mus" data-m="ham" fill="url(#glow)"><ellipse cx="322" cy="665" rx="54" ry="96" /><ellipse cx="435" cy="665" rx="54" ry="96" /></g>
+              </svg>
+              <div class="tag"><div class="chip">Belakang</div></div>
+            </div>
+          </div>
           <div class="pills">
             <div class="mpill" data-m="quad">Peha depan</div>
-            <div class="mpill" data-m="core">Core</div>
-            <div class="mpill" data-m="delt">Bahu depan</div>
             <div class="mpill" data-m="glute">Punggung</div>
             <div class="mpill" data-m="ham">Peha belakang</div>
+            <div class="mpill" data-m="delt">Bahu depan</div>
+            <div class="mpill" data-m="core">Core</div>
           </div>
         </div>
       </div>
 
-      <!-- ===================== TIPS: tanpa beban → 1KG → 2KG (10.65–19.75) ===================== -->
-      <div id="g3" class="layer clip" data-start="10.65" data-duration="9.1" data-track-index="2">
+      <!-- ===================== TIPS: tanpa beban → 1KG → 2KG (9.9–19.75) ===================== -->
+      <div id="g3" class="layer clip" data-start="9.9" data-duration="9.85" data-track-index="2">
         <div class="panel" id="p3">
           <div class="chip">Tips pemula</div>
           <div class="title">Mulakan <span class="k">tanpa beban</span> dulu, kemudian naik</div>
@@ -296,36 +339,6 @@
     </div>
 
     <script>
-      // ---------- body map (front/back), highlighted muscles in pink per the format ----------
-      const BASE = "#3a414d";
-      const PINK = "#ff3d8b";
-      const SIL = `
-        <circle cx="100" cy="40" r="25" fill="${BASE}" />
-        <rect x="89" y="60" width="22" height="22" rx="6" fill="${BASE}" />
-        <path d="M42 90 Q100 74 158 90 L150 175 Q140 232 144 266 L56 266 Q60 232 50 175 Z" fill="${BASE}" />
-        <path d="M44 96 L28 192 L22 282" fill="none" stroke="${BASE}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M156 96 L172 192 L178 282" fill="none" stroke="${BASE}" stroke-width="28" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M80 262 L74 372 L74 452" fill="none" stroke="${BASE}" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" />
-        <path d="M120 262 L126 372 L126 452" fill="none" stroke="${BASE}" stroke-width="42" stroke-linecap="round" stroke-linejoin="round" />`;
-      const MUSCLES = {
-        front: {
-          delt: `<ellipse cx="46" cy="101" rx="17" ry="21" /><ellipse cx="154" cy="101" rx="17" ry="21" />`,
-          core: `<rect x="83" y="150" width="34" height="96" rx="12" />`,
-          quad: `<ellipse cx="78" cy="318" rx="20" ry="48" /><ellipse cx="122" cy="318" rx="20" ry="48" />`,
-        },
-        back: {
-          glute: `<ellipse cx="80" cy="268" rx="23" ry="22" /><ellipse cx="120" cy="268" rx="23" ry="22" />`,
-          ham: `<ellipse cx="77" cy="332" rx="17" ry="40" /><ellipse cx="123" cy="332" rx="17" ry="40" />`,
-        },
-      };
-      document.querySelectorAll("#p1 .body svg").forEach((svg) => {
-        const view = svg.dataset.view;
-        let html = SIL;
-        svg.dataset.active.split(",").forEach((m) => {
-          html += `<g class="mus" data-m="${m}" fill="${PINK}" stroke="#0b0b0b" stroke-width="4">${MUSCLES[view][m]}</g>`;
-        });
-        svg.innerHTML = html;
-      });
 
       window.__timelines = window.__timelines || {};
       const tl = gsap.timeline({ paused: true });
@@ -338,25 +351,29 @@
       const pulse = (sel, t) => tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: 1.1 }, { scale: 1 }], duration: 0.45, ease: "sine.inOut", immediateRender: false }, t);
       const fadeOut = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.25, ease: "power1.in" }, t);
 
-      // ---------- OTOT: each name arrives as its muscle appears on the model (baked into the footage) ----------
+      // ---------- PANEL 1: muscles on realistic anatomy plates — each pill lights its muscle ----------
       popPanel("#p1", 0.25);
-      [["quad", 1.0], ["core", 2.6], ["delt", 4.2], ["glute", 5.8], ["ham", 7.0]].forEach(([m, t]) => slideIn(`#p1 .mpill[data-m='${m}']`, t));
-      pulse("#p1 .mpill[data-m='quad']", 8.4);
-      pulse("#p1 .mpill[data-m='core']", 8.6);
-      pulse("#p1 .mpill[data-m='delt']", 8.8);
-      fadeOut("#g1 .panel", 10.2);
+      tl.fromTo("#p1 .mus", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 0.25);
+      [["quad", 0.8], ["glute", 1.6], ["ham", 2.4], ["delt", 3.2], ["core", 4.0]].forEach(([m, t]) => {
+        slideIn(`#p1 .mpill[data-m='${m}']`, t);
+        tl.to(`#p1 .mus[data-m='${m}']`, { opacity: 1, duration: 0.2 }, t);
+      });
+      pulse("#p1 .body", 5.2);
+      pulse("#p1 .body", 6.6);
+      pulse("#p1 .body", 8.17);
+      fadeOut("#g1 .panel", 9.45);
 
-      // ---------- TIPS: progression, one step at a time ----------
-      popPanel("#p3", 10.65);
-      slideIn("#p3 .title", 10.95);
-      popItem("#db1", 11.4);
-      tl.fromTo("#p3 .arrow:nth-of-type(1)", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3 }, 12.4);
-      popItem("#db2", 12.8);
-      tl.fromTo("#p3 .arrow:nth-of-type(2)", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3 }, 13.9);
-      popItem("#db3", 14.3);
-      pulse("#db1", 15.6);
-      pulse("#db2", 16.4);
-      pulse("#db3", 17.2);
+      // ---------- TIPS: tanpa beban → 1KG → 2KG, one step at a time ----------
+      popPanel("#p3", 9.9);
+      slideIn("#p3 .title", 10.2);
+      popItem("#db1", 10.7);
+      tl.fromTo("#p3 .arrow:nth-of-type(1)", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3 }, 11.8);
+      popItem("#db2", 12.2);
+      tl.fromTo("#p3 .arrow:nth-of-type(2)", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3 }, 13.3);
+      popItem("#db3", 13.7);
+      pulse("#db1", 15.1);
+      pulse("#db2", 16.1);
+      pulse("#db3", 17.1);
       pulse("#db1", 18.3);
       fadeOut("#g3 .panel", 19.45);
 

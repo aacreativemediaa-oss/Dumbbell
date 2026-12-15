@@ -1,8 +1,8 @@
 # Sumber gambar anatomi
 
-Tekstur otot yang dilukis pada badan model dalam `assets/media/main-otot.mp4` diambil daripada
-[File:Muscles anterior.png](https://commons.wikimedia.org/wiki/File:Muscles_anterior.png)
-(Mikael Häggström, berdasarkan plat Gray's Anatomy). Gambar ini **domain awam**.
+- `otot-depan.png`: dari [File:Muscles anterior.png](https://commons.wikimedia.org/wiki/File:Muscles_anterior.png)
+  (Mikael Häggström, berdasarkan plat Gray's Anatomy), **domain awam**.
+- `otot-belakang.png`: dari [File:Muscle posterior.png](https://commons.wikimedia.org/wiki/File:Muscle_posterior.png)
+  (Mikael Häggström, kolaj plat Gray's Anatomy), **domain awam**.
 
-Latar putih dibuang. Kemudian peha depan, abdomen dan deltoid dipotong, lalu di-warp pada badan
-mengikut titik pose MediaPipe.
+Latar putih dan label teks Inggeris dibuang, kemudian kedua-dua gambar dipotong dari dagu ke lutut.
