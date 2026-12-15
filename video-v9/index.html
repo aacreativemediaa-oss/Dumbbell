@@ -15,7 +15,8 @@
         src: url("assets/fonts/montserrat.woff2") format("woff2");
         font-weight: 100 900;
       }
-      /* Format terkini (docs/Format-Terkini-Dis-2026.pdf) — "infografik sahaja": panels only */
+      /* Format terkini (docs/Format-Terkini-Dis-2026.pdf) — "infografik sahaja": panels only.
+         Client revision: all text 10% smaller than the format sizes (26→23.4, 30→27, 15→13.5). */
       :root {
         --yellow: #ffe600;
         --green: #39ff14;
@@ -81,8 +82,8 @@
         align-items: center;
         font-family: var(--font-body);
         font-weight: 800;
-        font-size: 15px;
-        letter-spacing: 2px;
+        font-size: 13.5px;
+        letter-spacing: 1.8px;
         text-transform: uppercase;
         line-height: 1;
         padding: 8px 14px;
@@ -94,7 +95,7 @@
       .title {
         font-family: var(--font-body);
         font-weight: 900;
-        font-size: 26px;
+        font-size: 23.4px;
         line-height: 1.2;
         text-transform: uppercase;
         margin-top: 12px;
@@ -104,7 +105,7 @@
       }
       .lbl {
         font-family: var(--font-display);
-        font-size: 30px;
+        font-size: 27px;
         line-height: 1;
         text-transform: uppercase;
         color: #fff;
@@ -158,7 +159,7 @@
         align-items: center;
         font-family: var(--font-body);
         font-weight: 900;
-        font-size: 26px;
+        font-size: 23.4px;
         line-height: 1;
         text-transform: uppercase;
         padding: 11px 18px;
@@ -215,6 +216,38 @@
         height: 60px;
         overflow: visible;
       }
+
+      /* ---------- small rep counter (client request), top-right above the panel, clear of the face ---------- */
+      .counter {
+        position: absolute;
+        right: 99px; /* lines up with the panel's right edge (981) */
+        top: 924px; /* ends ≈ 990, above the panel at 1006 */
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 10px 7px 12px;
+        border-radius: 18px;
+        border: 4px solid #fff;
+        background: rgba(11, 11, 11, 0.5);
+        z-index: 21;
+      }
+      .counter .num {
+        position: relative;
+        width: 46px;
+        height: 46px;
+      }
+      .counter .n {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 41px;
+        line-height: 1;
+        color: var(--yellow);
+        opacity: 0;
+      }
     </style>
   </head>
   <body>
@@ -259,8 +292,8 @@
               <path d="M30 0 C36 20 58 30 58 56 C58 76 44 90 30 90 C16 90 2 76 2 56 C2 40 12 30 16 18 C20 30 26 34 30 34 C30 24 26 12 30 0 Z" fill="#ff8a00" stroke="#0b0b0b" stroke-width="4" stroke-linejoin="round" />
               <path d="M30 44 C36 54 44 60 44 70 C44 80 38 86 30 86 C22 86 16 80 16 70 C16 62 22 56 30 44 Z" fill="#ffe600" />
             </g>
-            <text x="180" y="204" text-anchor="middle" font-family="Anton" font-size="30" fill="#fff" stroke="#0b0b0b" stroke-width="2" paint-order="stroke">WORKOUT</text>
-            <text x="595" y="204" text-anchor="middle" font-family="Anton" font-size="30" fill="#39ff14" stroke="#0b0b0b" stroke-width="2" paint-order="stroke">LEPAS WORKOUT</text>
+            <text x="180" y="204" text-anchor="middle" font-family="Anton" font-size="27" fill="#fff" stroke="#0b0b0b" stroke-width="2" paint-order="stroke">WORKOUT</text>
+            <text x="595" y="204" text-anchor="middle" font-family="Anton" font-size="27" fill="#39ff14" stroke="#0b0b0b" stroke-width="2" paint-order="stroke">LEPAS WORKOUT</text>
           </svg>
         </div>
       </div>
@@ -306,6 +339,11 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- ===================== REP COUNTER: counts up at the bottom of every squat ===================== -->
+      <div id="gc" class="layer clip" data-start="0" data-duration="12.73" data-track-index="3">
+        <div class="counter" id="cnt"><div class="chip">Reps</div><div class="num"><span class="n" id="n1">1</span><span class="n" id="n2">2</span><span class="n" id="n3">3</span><span class="n" id="n4">4</span><span class="n" id="n5">5</span><span class="n" id="n6">6</span><span class="n" id="n7">7</span><span class="n" id="n8">8</span></div></div>
       </div>
     </div>
 
@@ -386,6 +424,16 @@
       pulse("#db1", 10.4);
       pulse("#db1", 11.1);
       fadeOut("#g3 .panel", 12.28);
+
+      // ---------- rep counter: squat bottoms tracked from the footage (cap height per frame) ----------
+      const REPS = [0.8, 2.3, 3.85, 5.45, 7.1, 8.65, 10.25, 11.9];
+      tl.fromTo("#cnt", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, REPS[0] - 0.15);
+      REPS.forEach((t, i) => {
+        if (i > 0) tl.set("#n" + i, { opacity: 0 }, t);
+        tl.set("#n" + (i + 1), { opacity: 1 }, t);
+        tl.fromTo("#n" + (i + 1), { scale: 1.4 }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, t);
+      });
+      fadeOut("#cnt", 12.45);
 
       window.__timelines["main"] = tl;
       tl.seek(0);
