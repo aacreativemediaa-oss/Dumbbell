@@ -43,4 +43,7 @@ Saiz tulisan: tajuk/pill 23.4px · label 27px · chip 13.5px · nombor reps 41px
 
 ## 4. Fail akhir
 
-(akan dikemas kini selepas render)
+`renders/Infografik-Squat-Front-Raise-Tanpa-Beban-FINAL-CRF14.mp4`:
+- video H.264 CRF 14, 1080×1920, 60fps, SDR BT.709;
+- 19.98s, kira-kira 24 Mbps, 60 MB;
+- audio AAC disalin terus daripada sumber (MD5 audio sama, −53.5 LUFS).
