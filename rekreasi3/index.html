@@ -1,0 +1,302 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+      :root {
+        --pink: #ff2e7e; --green: #c6ff00; --yellow: #ffd400; --red: #ff3b30; --orange: #ff8a00;
+        --ink: #111111; --card: rgba(14, 14, 16, 0.86);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #src { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      /* ---------- pills ---------- */
+      .pill {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 24.3px; line-height: 1;
+        text-transform: uppercase; letter-spacing: 0.01em; white-space: nowrap;
+        padding: 11px 22px 12px; border-radius: 999px;
+        border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink);
+      }
+      .pill.sm { font-size: 21.6px; padding: 9px 18px 10px; gap: 7px; }
+      .pill .ic { width: 1em; height: 1em; flex: none; }
+      .pill .ic path { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+      .g { background: rgba(198, 255, 0, 0.6); color: var(--ink); }
+      .y { background: rgba(255, 212, 0, 0.6); color: var(--ink); }
+      .r { background: rgba(255, 59, 48, 0.6); color: #fff; }
+      .w { background: rgba(255, 255, 255, 0.6); color: var(--ink); }
+      .pillrow { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; }
+
+      /* ---------- hook ---------- */
+      #hook { position: absolute; left: 0; top: 300px; width: 1080px; text-align: center; }
+      #chip {
+        display: inline-flex; align-items: center; gap: 12px;
+        font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 24.3px; line-height: 1;
+        color: #fff; background: var(--ink); padding: 11px 22px 12px; border-radius: 999px;
+        border: 3px solid var(--green);
+      }
+      #chip i { width: 13px; height: 13px; border-radius: 50%; background: var(--green); display: block; }
+      .hl {
+        display: block; font-family: "Anton", sans-serif; font-size: 61.2px; line-height: 1.12;
+        text-transform: uppercase; -webkit-text-stroke: 9px #000; paint-order: stroke fill;
+        text-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+      }
+      #hl1 { color: var(--green); margin-top: 20px; }
+      #hl2 { color: #fff; }
+      #hl2 span { display: inline-block; }
+      #sub { margin-top: 23px; display: inline-block; position: relative; }
+      #sub-bg { position: absolute; inset: 0; background: var(--pink); transform: skewX(-12deg); border: 3px solid var(--ink); box-shadow: 0 6px 0 var(--ink); }
+      #sub-tx {
+        position: relative; display: block; padding: 11px 27px 13px;
+        font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 32.4px; line-height: 1;
+        color: #fff; text-transform: uppercase; white-space: nowrap;
+      }
+
+      /* ---------- infographic cards ---------- */
+      .card {
+        position: absolute; left: 120px; top: 290px; width: 840px;
+        background: var(--card); border: 4px solid var(--green); border-radius: 30px;
+        padding: 26px 32px 32px; box-shadow: 0 14px 0 rgba(0, 0, 0, 0.35);
+      }
+      .card-in { position: relative; }
+      .ttl { font-family: "Anton", sans-serif; font-size: 36px; line-height: 1.1; color: #fff; text-transform: uppercase; }
+      .kick { margin-bottom: 14px; }
+      .list { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 22px; }
+      .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; align-items: center; }
+      .lbl { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 21.6px; line-height: 1.2; color: #e8e8e8; text-transform: uppercase; }
+      .note { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 21.6px; line-height: 1.3; color: #d9d9d9; margin-top: 22px; }
+
+
+      /* two-column blocks */
+      .cols { display: flex; gap: 24px; margin-top: 20px; }
+      .col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+      .colh { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 21.6px; line-height: 1; text-transform: uppercase; padding-bottom: 2px; }
+      .cg { color: var(--green); } .cr { color: var(--red); } .cy { color: var(--yellow); }
+      .name { font-family: "Anton", sans-serif; font-size: 36px; line-height: 1.05; color: #fff; text-transform: uppercase; }
+      .lbl.wrap { text-transform: none; color: #e8e8e8; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-top: 18px; justify-items: start; }
+      .big { font-family: "Anton", sans-serif; font-size: 61.2px; line-height: 1.1; text-transform: uppercase; }
+      #area-num { color: var(--green); }
+      .sep { height: 3px; background: rgba(255, 255, 255, 0.25); margin: 18px 0 2px; }
+      #cop-grid { display: grid; grid-template-columns: repeat(3, 58px); gap: 12px; }
+      .dot { width: 58px; height: 58px; border-radius: 50%; border: 3px dashed rgba(255,255,255,0.55);
+        display: flex; align-items: center; justify-content: center; font-family: "Anton", sans-serif; font-size: 26px; color: rgba(255,255,255,0.7); position: relative; }
+      .dot b { position: absolute; inset: -3px; border-radius: 50%; background: rgba(198, 255, 0, 0.6); border: 3px solid var(--ink); display: flex; align-items: center; justify-content: center; color: var(--ink); font-weight: 400; }
+      .split { display: flex; gap: 28px; align-items: flex-start; margin-top: 20px; }
+      .split .list { margin-top: 0; flex: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="170.897" data-fps="60" data-width="1080" data-height="1920">
+      <video id="src" class="clip" src="assets/video/src.mp4" data-start="0" data-duration="170.897" data-track-index="0" muted playsinline></video>
+
+      <div id="hook" class="clip" data-start="0" data-duration="3.543" data-track-index="1">
+        <div id="chip"><i></i>PANDUAN REKREASI</div>
+        <span id="hl1" class="hl">ANAK AKU MENANGIS</span>
+        <span id="hl2" class="hl"><span>SEBAB TAK DAPAT MAIN!</span></span>
+        <div id="sub"><div id="sub-bg"></div><span id="sub-tx">GAME PAPA ZOLA NI</span></div>
+      </div>
+
+      <div id="card-event" class="card clip" data-start="3.543" data-duration="13.037" data-track-index="2">
+        <div class="card-in">
+          <div class="kick"><span id="ev-k" class="pill sm y">17 – 21 DISEMBER</span></div>
+          <div id="ev-t" class="ttl">MONSTA FIESTA 2026</div>
+          <div class="list">
+            <span id="ev-a" class="pill sm w">IOI GRAND EXHIBITION, PUTRAJAYA</span>
+            <span id="ev-b" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>LIVE PERFORMANCE BOBOIBOY</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="card-park" class="card clip" data-start="16.58" data-duration="14.933" data-track-index="2">
+        <div class="card-in">
+          <div class="ttl">CARA KE SINI</div>
+          <div class="list">
+            <span id="pk-a" class="pill sm y">SEARCH: IOI MALL PUTRAJAYA</span>
+            <span id="pk-b" class="pill sm w">LOKASI: EAST WING</span>
+            <span id="pk-c" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>PARKING SENANG: ZONE E</span>
+            <span id="pk-d" class="pill sm w">DEKAT GAC BARU, TINGKAT 3</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="card-cop" class="card clip" data-start="31.513" data-duration="14.527" data-track-index="2">
+        <div class="card-in">
+          <div class="ttl">MISI KUMPUL 9 COP</div>
+          <div class="split">
+            <div class="list">
+              <span id="cp-1" class="pill sm w">1. DAFTAR DI KAUNTER</span>
+              <span id="cp-2" class="pill sm w">2. DAPAT PETA PANDUAN</span>
+              <span id="cp-3" class="pill sm w">3. KUMPUL 9 COP</span>
+              <span id="cp-4" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>LAYAK CABUTAN BERTUAH</span>
+              <span id="cp-5" class="pill sm y">HADIAH: KAD &amp; ACTION FIGURE</span>
+            </div>
+            <div id="cop-grid"><div class="dot">1<b id="d1">1</b></div><div class="dot">2<b id="d2">2</b></div><div class="dot">3<b id="d3">3</b></div><div class="dot">4<b id="d4">4</b></div><div class="dot">5<b id="d5">5</b></div><div class="dot">6<b id="d6">6</b></div><div class="dot">7<b id="d7">7</b></div><div class="dot">8<b id="d8">8</b></div><div class="dot">9<b id="d9">9</b></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="card-booth" class="card clip" data-start="46.04" data-duration="10.72" data-track-index="2">
+        <div class="card-in">
+          <div class="kick"><span id="bt-k" class="pill sm w">LEPAS DAFTAR, MASUK DEWAN</span></div>
+          <div class="ttl">BANYAK BOOTH DALAM DEWAN</div>
+          <div id="bt-l" class="lbl" style="margin-top: 14px">BOLEH SINGGAH &amp; BELI:</div>
+          <div class="row" style="margin-top: 12px">
+            <span id="bt-1" class="pill sm g">MAINAN</span>
+            <span id="bt-2" class="pill sm g">KAD</span>
+            <span id="bt-3" class="pill sm g">T-SHIRT</span>
+            <span id="bt-4" class="pill sm g">MINUMAN</span>
+            <span id="bt-5" class="pill sm g">MAKANAN</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="card-ticket" class="card clip" data-start="56.76" data-duration="9.86" data-track-index="2">
+        <div class="card-in">
+          <div class="ttl">TIKET LIVE SHOW BOBOIBOY</div>
+          <div class="list">
+            <span id="tk-a" class="pill sm w">BELI DI KAUNTER</span>
+            <span id="tk-b" class="pill sm w">ATAU BELI ONLINE</span>
+            <span id="tk-c" class="pill sm y">FAMILY 4 ORANG: ADA DISKAUN</span>
+            <span id="tk-d" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>MEMANG JIMAT</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="p01" class="pillrow clip" data-start="67.18" data-duration="3.82" data-track-index="3" style="top: 480px"><span class="pill w">SUASANA DALAM DEWAN</span></div>
+      <div id="p02" class="pillrow clip" data-start="69.12" data-duration="1.88" data-track-index="4" style="top: 552px"><span class="pill g">BANYAK PERMAINAN BOLEH JOIN</span></div>
+      <div id="p03" class="pillrow clip" data-start="72.42" data-duration="1.4" data-track-index="3" style="top: 480px"><span class="pill w">SAMBIL KUMPUL COP</span></div>
+      <div id="card-games" class="card clip" data-start="73.82" data-duration="15.84" data-track-index="2">
+        <div class="card-in">
+          <div class="ttl">GAME YANG KAMI JOIN</div>
+          <div class="cols">
+            <div class="col" id="gm-c1">
+              <span class="colh cy">GAME 1</span>
+              <span class="name">LUMBA BASIKAL</span>
+              <span id="gm-1" class="lbl wrap">Siapa penuhkan bar merah dulu, dia menang</span>
+            </div>
+            <div class="col" id="gm-c2">
+              <span class="colh cy">GAME 2</span>
+              <span class="name">KELAJUAN HALILINTAR</span>
+              <span id="gm-2" class="lbl wrap">Tangkap baton sebelum jatuh ke lantai</span>
+              <span id="gm-3" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>PALING BANYAK, MENANG</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p04" class="pillrow clip" data-start="90.22" data-duration="2.86" data-track-index="3" style="top: 480px"><span class="pill w">MEMANG KENA FOKUS!</span></div>
+      <div id="p05" class="pillrow clip" data-start="91.82" data-duration="1.26" data-track-index="4" style="top: 552px"><span class="pill w">NAMPAK MACAM SENANG KAN?</span></div>
+      <div id="p06" class="pillrow clip" data-start="93.66" data-duration="5.44" data-track-index="3" style="top: 480px"><span class="pill y">COP 1: BOOTH FAMA</span></div>
+      <div id="p07" class="pillrow clip" data-start="96.8" data-duration="2.3" data-track-index="4" style="top: 552px"><span class="pill w">MAIN CROSSWORD DULU</span></div>
+      <div id="p08" class="pillrow clip" data-start="99.56" data-duration="4.14" data-track-index="3" style="top: 480px"><span class="pill g">COP 1 SETTLE!</span></div>
+      <div id="p09" class="pillrow clip" data-start="101.36" data-duration="2.34" data-track-index="4" style="top: 552px"><span class="pill y">COP 2: BOOTH THONG BOWL</span></div>
+      <div id="card-champ" class="card clip" data-start="103.7" data-duration="10.14" data-track-index="2">
+        <div class="card-in">
+          <div class="kick"><span id="ch-k" class="pill sm w">TENGAH-TENGAH DEWAN</span></div>
+          <div class="ttl">GALAXY CARD CHAMPIONSHIP</div>
+          <div class="row"><span id="ch-a" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>SIAPA TERER MAIN KAD, BOLEH JOIN</span></div>
+        </div>
+      </div>
+
+      <div id="p10" class="pillrow clip" data-start="116.36" data-duration="2.72" data-track-index="3" style="top: 480px"><span class="pill w">PERSEMBAHAN PAPA, PIPI &amp; MAMA</span></div>
+      <div id="p11" class="pillrow clip" data-start="120.18" data-duration="3.36" data-track-index="3" style="top: 480px"><span class="pill g">PIPI TINGGI BETUL RUPANYA!</span></div>
+      <div id="p12" class="pillrow clip" data-start="121.82" data-duration="1.72" data-track-index="4" style="top: 552px"><span class="pill w">DALAM TV NAMPAK KECIL JE</span></div>
+      <div id="p13" class="pillrow clip" data-start="124.44" data-duration="5.14" data-track-index="3" style="top: 480px"><span class="pill w">BOOTH PALING PANJANG BERATUR</span></div>
+      <div id="p14" class="pillrow clip" data-start="127.18" data-duration="2.4" data-track-index="4" style="top: 552px"><span class="pill y">SEMATA-MATA NAK MAIN PAPA ZOLA</span></div>
+      <div id="card-papa" class="card clip" data-start="129.58" data-duration="8.58" data-track-index="2">
+        <div class="card-in">
+          <div class="ttl">GAME PAPA ZOLA</div>
+          <div class="list">
+            <span id="pz-a" class="pill sm w">MISI: KALAHKAN MONSTER MAMA ZILA</span>
+            <span id="pz-b" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>GAME SEKEJAP JE</span>
+            <span id="pz-c" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>TAK PERLU TUNGGU LAMA</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="card-claim" class="card clip" data-start="138.16" data-duration="9.46" data-track-index="2">
+        <div class="card-in">
+          <div class="kick"><span id="cl-k" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>9 COP COMPLETE</span></div>
+          <div class="ttl">CARA CLAIM HADIAH</div>
+          <div class="list">
+            <span id="cl-1" class="pill sm w">1. BALIK KE KAUNTER PENDAFTARAN</span>
+            <span id="cl-2" class="pill sm y">2. CABUT HADIAH: LUCKY DRAW WHEEL</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="p15" class="pillrow clip" data-start="150.04" data-duration="3.36" data-track-index="3" style="top: 480px"><span class="pill g">ANAK 1: DAPAT PEK BLAST</span></div>
+      <div id="p16" class="pillrow clip" data-start="152.22" data-duration="1.18" data-track-index="4" style="top: 552px"><span class="pill g">ANAK 2: DAPAT STICKER</span></div>
+      <div id="p17" class="pillrow clip" data-start="153.84" data-duration="4.28" data-track-index="3" style="top: 480px"><span class="pill g">MEMANG SYOK DATANG SINI</span></div>
+      <div id="p18" class="pillrow clip" data-start="156.24" data-duration="1.88" data-track-index="4" style="top: 552px"><span class="pill y">JOIN LIVE SHOW LAGI BERBALOI</span></div>
+      <div id="p19" class="pillrow clip" data-start="159.3" data-duration="6.96" data-track-index="3" style="top: 480px"><span class="pill w">ADA DI AREA PUTRAJAYA?</span></div>
+      <div id="p20" class="pillrow clip" data-start="162.46" data-duration="3.8" data-track-index="4" style="top: 552px"><span class="pill y">SINGGAH IOI GRAND EXHIBITION</span></div>
+      <div id="p21" class="pillrow clip" data-start="164.54" data-duration="1.72" data-track-index="5" style="top: 624px"><span class="pill y">EAST WING, TINGKAT 3</span></div>
+      <div id="p22" class="pillrow clip" data-start="166.74" data-duration="4.157" data-track-index="3" style="top: 480px"><span class="pill w">JUMPA DI NEXT VIDEO!</span></div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t) => tl.fromTo(sel, { scale: 0.55, opacity: 0, y: 14 }, { scale: 1, opacity: 1, y: 0, duration: 0.32, ease: "back.out(2.2)" }, t);
+      const out = (sel, t) => tl.to(sel, { opacity: 0, scale: 0.92, duration: 0.12, ease: "power2.in" }, t);
+      const fade = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, t);
+
+      // HOOK
+      pop("#chip", 0.05);
+      tl.fromTo("#hl1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.1);
+      tl.fromTo("#hl2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.25);
+      tl.fromTo("#hl2 span", { x: 0, rotation: 0 }, { keyframes: [
+        { x: -5, rotation: -1.2, duration: 0.06 }, { x: 5, rotation: 1.2, duration: 0.06 },
+        { x: -3, rotation: -0.6, duration: 0.06 }, { x: 0, rotation: 0, duration: 0.06 },
+        { x: 0, rotation: 0, duration: 0.56 } ], repeat: 3, ease: "none" }, 0.56);
+      tl.fromTo("#sub", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 2.04);
+      out("#hook > *", 3.41);
+
+      document.querySelectorAll(".card").forEach((c) => {
+        const s = +c.dataset.start, d = +c.dataset.duration;
+        tl.fromTo(c, { opacity: 0, y: -30, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out" }, s + 0.02);
+        tl.to(c, { opacity: 0, y: -20, duration: 0.14, ease: "power2.in" }, s + d - 0.15);
+      });
+
+      // event
+      pop("#ev-k", 11.3); pop("#ev-a", 7.16); pop("#ev-b", 14.9);
+      // parking
+      pop("#pk-a", 18.5); pop("#pk-b", 22.84); pop("#pk-c", 26.42); pop("#pk-d", 28.1);
+      // cop
+      pop("#cp-1", 31.92); pop("#cp-2", 34.78); pop("#cp-3", 37.44);
+      for (let i = 1; i <= 9; i++) tl.fromTo("#d" + i, { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.22, ease: "back.out(2.5)" }, 37.72 + (i - 1) * 0.12);
+      pop("#cp-4", 40.5); pop("#cp-5", 43.06);
+      // booth
+      pop("#bt-k", 47.94); fade("#bt-l", 51.0);
+      pop("#bt-1", 54.16); pop("#bt-2", 54.58); pop("#bt-3", 55.04); pop("#bt-4", 55.52); pop("#bt-5", 56.1);
+      // ticket
+      pop("#tk-a", 59.2); pop("#tk-b", 61.56); pop("#tk-c", 63.9); pop("#tk-d", 65.64);
+      // games
+      fade("#gm-c1 .colh, #gm-c1 .name", 75.7); fade("#gm-1", 77.18);
+      fade("#gm-c2 .colh, #gm-c2 .name", 82.32); fade("#gm-2", 84.38); pop("#gm-3", 87.38);
+      // champ
+      pop("#ch-k", 104.3); pop("#ch-a", 108.1);
+      // papa zola
+      pop("#pz-a", 130.76); pop("#pz-b", 134.26); pop("#pz-c", 135.98);
+      // claim
+      pop("#cl-k", 138.6); pop("#cl-1", 142.44); pop("#cl-2", 145.0);
+
+      document.querySelectorAll(".pillrow").forEach((r) => {
+        const s = +r.dataset.start, d = +r.dataset.duration;
+        pop(r.firstElementChild, s);
+        out(r.firstElementChild, s + d - 0.12);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
