@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Anton"; src: url("assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+      @font-face { font-family: "Montserrat"; src: url("assets/fonts/montserrat-latin-900-normal.woff2") format("woff2"); font-weight: 900; }
+      :root {
+        --pink: #ff2e7e; --green: #c6ff00; --yellow: #ffd400; --red: #ff3b30; --orange: #ff8a00;
+        --ink: #111111; --card: rgba(14, 14, 16, 0.86);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+      #src { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; }
+
+      /* ---------- pills ---------- */
+      .pill {
+        display: inline-flex; align-items: center; gap: 10px;
+        font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 24.3px; line-height: 1;
+        text-transform: uppercase; letter-spacing: 0.01em; white-space: nowrap;
+        padding: 11px 22px 12px; border-radius: 999px;
+        border: 3px solid var(--ink); box-shadow: 0 5px 0 var(--ink);
+      }
+      .pill.sm { font-size: 21.6px; padding: 9px 18px 10px; gap: 7px; }
+      .pill .ic { width: 1em; height: 1em; flex: none; }
+      .pill .ic path { fill: none; stroke: currentColor; stroke-width: 4; stroke-linecap: round; stroke-linejoin: round; }
+      .g { background: rgba(198, 255, 0, 0.6); color: var(--ink); }
+      .y { background: rgba(255, 212, 0, 0.6); color: var(--ink); }
+      .r { background: rgba(255, 59, 48, 0.6); color: #fff; }
+      .w { background: rgba(255, 255, 255, 0.6); color: var(--ink); }
+      .pillrow { position: absolute; left: 0; width: 1080px; display: flex; justify-content: center; }
+
+      /* ---------- hook ---------- */
+      #hook { position: absolute; left: 0; top: 300px; width: 1080px; text-align: center; }
+      #chip {
+        display: inline-flex; align-items: center; gap: 12px;
+        font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 24.3px; line-height: 1;
+        color: #fff; background: var(--ink); padding: 11px 22px 12px; border-radius: 999px;
+        border: 3px solid var(--green);
+      }
+      #chip i { width: 13px; height: 13px; border-radius: 50%; background: var(--green); display: block; }
+      .hl {
+        display: block; font-family: "Anton", sans-serif; font-size: 61.2px; line-height: 1.12;
+        text-transform: uppercase; -webkit-text-stroke: 9px #000; paint-order: stroke fill;
+        text-shadow: 0 6px 0 rgba(0, 0, 0, 0.45);
+      }
+      #hl1 { color: var(--green); margin-top: 20px; }
+      #hl2 { color: #fff; }
+      #hl2 span { display: inline-block; }
+      #sub { margin-top: 23px; display: inline-block; position: relative; }
+      #sub-bg { position: absolute; inset: 0; background: var(--pink); transform: skewX(-12deg); border: 3px solid var(--ink); box-shadow: 0 6px 0 var(--ink); }
+      #sub-tx {
+        position: relative; display: block; padding: 11px 27px 13px;
+        font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 32.4px; line-height: 1;
+        color: #fff; text-transform: uppercase; white-space: nowrap;
+      }
+
+      /* ---------- infographic cards ---------- */
+      .card {
+        position: absolute; left: 120px; top: 290px; width: 840px;
+        background: var(--card); border: 4px solid var(--green); border-radius: 30px;
+        padding: 26px 32px 32px; box-shadow: 0 14px 0 rgba(0, 0, 0, 0.35);
+      }
+      .card-in { position: relative; }
+      .ttl { font-family: "Anton", sans-serif; font-size: 36px; line-height: 1.1; color: #fff; text-transform: uppercase; }
+      .kick { margin-bottom: 14px; }
+      .list { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; margin-top: 22px; }
+      .row { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 18px; align-items: center; }
+      .lbl { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 21.6px; line-height: 1.2; color: #e8e8e8; text-transform: uppercase; }
+      .note { font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 21.6px; line-height: 1.3; color: #d9d9d9; margin-top: 22px; }
+
+
+      /* two-column blocks */
+      .cols { display: flex; gap: 24px; margin-top: 20px; }
+      .col { flex: 1; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+      .colh { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 21.6px; line-height: 1; text-transform: uppercase; padding-bottom: 2px; }
+      .cg { color: var(--green); } .cr { color: var(--red); } .cy { color: var(--yellow); }
+      .name { font-family: "Anton", sans-serif; font-size: 36px; line-height: 1.05; color: #fff; text-transform: uppercase; }
+      .lbl.wrap { text-transform: none; color: #e8e8e8; }
+      .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 16px; margin-top: 18px; justify-items: start; }
+      .big { font-family: "Anton", sans-serif; font-size: 61.2px; line-height: 1.1; text-transform: uppercase; }
+      #area-num { color: var(--green); }
+      .sep { height: 3px; background: rgba(255, 255, 255, 0.25); margin: 18px 0 2px; }
+      .tl { display: flex; flex-direction: column; gap: 14px; margin-top: 20px; }
+      .tl-row { display: flex; align-items: center; gap: 16px; }
+      .yr { font-family: "Anton", sans-serif; font-size: 36px; line-height: 1; min-width: 230px; }
+      .sec { font-family: "Montserrat", sans-serif; font-weight: 900; font-size: 21.6px; line-height: 1; text-transform: uppercase; color: var(--yellow); margin-top: 20px; }
+      .sec + .row { margin-top: 10px; }
+      .big .u { color: #fff; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="209.375" data-fps="60" data-width="1080" data-height="1920">
+      <video id="src" class="clip" src="assets/video/src.mp4" data-start="0" data-duration="209.375" data-track-index="0" muted playsinline></video>
+
+      <div id="hook" class="clip" data-start="0" data-duration="4.22" data-track-index="1">
+        <div id="chip"><i></i>PANDUAN REKREASI</div>
+        <span id="hl1" class="hl">20 TAHUN JAMBATAN</span>
+        <span id="hl2" class="hl"><span>TERBENGKALAI!</span></span>
+        <div id="sub"><div id="sub-bg"></div><span id="sub-tx">KINI DIBUKA UNTUK AWAM</span></div>
+      </div>
+
+      <div id="p01" class="pillrow clip" data-start="6.18" data-duration="1.66" data-track-index="3" style="top: 480px"><span class="pill y">SEJAK TAHUN 2006</span></div>
+      <div id="p02" class="pillrow clip" data-start="7.84" data-duration="6.96" data-track-index="3" style="top: 480px"><span class="pill w">MASA TU AKU BARU FORM 1</span></div>
+      <div id="p03" class="pillrow clip" data-start="8.76" data-duration="6.04" data-track-index="4" style="top: 552px"><span class="pill w">KORANG MASA TU KAT MANA?</span></div>
+      <div id="p04" class="pillrow clip" data-start="15.54" data-duration="2.24" data-track-index="3" style="top: 480px"><span class="pill g">JAMBATAN YANG TENGAH TRENDING</span></div>
+      <div id="card-hist" class="card clip" data-start="17.78" data-duration="16.08" data-track-index="2">
+        <div class="card-in">
+          <div class="ttl">SEJARAH JAMBATAN NI</div>
+          <div class="tl">
+            <div class="tl-row" id="h1"><span class="yr cy">HUJUNG 1990-AN</span><span id="h1p" class="pill sm w">PELAN ASAL: MONOREL PUTRAJAYA</span></div>
+            <div class="tl-row" id="h2"><span class="yr cr">2004–2006</span><span id="h2p" class="pill sm r"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>PROJEK TERHENTI</span></div>
+            <div class="tl-row" id="h3"><span class="yr cr">±20 TAHUN</span><span id="h3p" class="pill sm w">DIGELAR &quot;JAMBATAN HANTU&quot;</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="card-now" class="card clip" data-start="33.86" data-duration="18.9" data-track-index="2">
+        <div class="card-in">
+          <div class="ttl">JAMBATAN NI SEKARANG</div>
+          <div class="big"><span style="color: var(--green)">±<span id="len-n">0</span></span> <span class="u">METER</span></div>
+          <div class="list" style="margin-top: 14px">
+            <span id="nw-1" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>DINAIK TARAF &amp; DIBUKA DISEMBER 2026</span>
+            <span id="nw-2" class="pill sm w">JAMBATAN PEJALAN KAKI &amp; BASIKAL</span>
+            <span id="nw-3" class="pill sm w">BRISK WALK 3 KM = ULANG-ALIK 6 KALI</span>
+            <span id="nw-4" class="pill sm y">BUKA SETIAP HARI: 6 PAGI – 12 MALAM</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="card-loc" class="card clip" data-start="52.76" data-duration="7.92" data-track-index="2">
+        <div class="card-in">
+          <div class="ttl">CARA KE SINI</div>
+          <div class="list">
+            <span id="lc-1" class="pill sm y">SEARCH: JAMBATAN MONOREL PUTRAJAYA</span>
+            <span id="lc-2" class="pill sm w">PRESINT 8, PUTRAJAYA</span>
+            <span id="lc-3" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>ADA 2 PINTU MASUK</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="card-gate" class="card clip" data-start="60.68" data-duration="25.82" data-track-index="2">
+        <div class="card-in">
+          <div class="ttl">2 PINTU MASUK</div>
+          <div class="sec" id="gt-h1">PINTU 1: ARAH LEBUH SENTOSA</div>
+          <div class="row"><span id="gt-1" class="pill sm w">PARKING TEPI JALAN</span><span id="gt-2" class="pill sm r"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>TIADA PETAK PARKING</span><span id="gt-3" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>DEKAT JAMBATAN</span></div>
+          <div class="sec" id="gt-h2">PINTU 2: BELAKANG ANJUNG FLORIA</div>
+          <div class="row"><span id="gt-4" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>BANYAK PETAK PARKING</span><span id="gt-5" class="pill sm r"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>JALAN JAUH SIKIT</span><span id="gt-6" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>DEKAT HOTSPOT &amp; TAMAN REKREASI</span></div>
+        </div>
+      </div>
+
+      <div id="p05" class="pillrow clip" data-start="87.18" data-duration="2.58" data-track-index="3" style="top: 480px"><span class="pill w">AKU PERGI HARI BIASA</span></div>
+      <div id="p06" class="pillrow clip" data-start="88.7" data-duration="1.06" data-track-index="4" style="top: 552px"><span class="pill g">ORANG TAK RAMAI</span></div>
+      <div id="card-rules" class="card clip" data-start="89.76" data-duration="12.8" data-track-index="2">
+        <div class="card-in">
+          <div class="ttl">PERATURAN JAMBATAN</div>
+          <div class="cols">
+            <div class="col">
+              <span id="ru-ok" class="colh cg">BOLEH</span>
+              <span id="ro1" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>BRISK WALK</span><span id="ro2" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>JOGGING</span><span id="ro3" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>BASIKAL</span><span id="ro4" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>WHEELCHAIR</span><span id="ro5" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>STROLLER</span>
+            </div>
+            <div class="col">
+              <span id="ru-no" class="colh cr">TAK BOLEH</span>
+              <span id="rn1" class="pill sm r"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>MOTOR</span><span id="rn2" class="pill sm r"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>KERETA</span><span id="rn3" class="pill sm r"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>LORI</span><span id="rn4" class="pill sm r"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>DRONE</span><span id="rn5" class="pill sm r"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>MEROKOK</span><span id="rn6" class="pill sm r"><svg class="ic" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" /></svg>BUANG SAMPAH</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id="p07" class="pillrow clip" data-start="103.34" data-duration="2.12" data-track-index="3" style="top: 480px"><span class="pill w">VIEW DARI ARAH LEBUH SENTOSA</span></div>
+      <div id="p08" class="pillrow clip" data-start="106.26" data-duration="3.32" data-track-index="3" style="top: 480px"><span class="pill g">TASIK YANG LUAS</span></div>
+      <div id="p09" class="pillrow clip" data-start="107.76" data-duration="1.82" data-track-index="4" style="top: 552px"><span class="pill g">SANGAT CANTIK!</span></div>
+      <div id="p10" class="pillrow clip" data-start="110.26" data-duration="2.14" data-track-index="3" style="top: 480px"><span class="pill w">NAMPAK BOT &amp; CRUISE LALU</span></div>
+      <div id="p11" class="pillrow clip" data-start="113.28" data-duration="2.76" data-track-index="3" style="top: 480px"><span class="pill w">JANGAN RISAU, TAK ADA BUAYA</span></div>
+      <div id="card-mark" class="card clip" data-start="116.04" data-duration="19.96" data-track-index="2">
+        <div class="card-in">
+          <div class="ttl">MERCU TANDA DARI JAMBATAN</div>
+          <div class="list">
+            <span id="mk-1" class="pill sm w">MASJID TUANKU MIZAN ZAINAL ABIDIN</span>
+            <span id="mk-1b" class="lbl wrap">a.k.a Masjid Besi: 70% struktur besi keluli tahan karat</span>
+            <span id="mk-2" class="pill sm w">MASJID PUTRA (PINK)</span>
+            <span id="mk-3" class="pill sm w">PERDANA PUTRA</span>
+          </div>
+        </div>
+      </div>
+
+      <div id="p12" class="pillrow clip" data-start="136.4" data-duration="2.26" data-track-index="3" style="top: 480px"><span class="pill g">SYOK GILA JOGGING KAT SINI</span></div>
+      <div id="p13" class="pillrow clip" data-start="137.68" data-duration="0.98" data-track-index="4" style="top: 552px"><span class="pill w">ANGIN MEMANG KUAT</span></div>
+      <div id="p14" class="pillrow clip" data-start="139.76" data-duration="3.72" data-track-index="3" style="top: 480px"><span class="pill w">BAHAGIAN ATAS TAK BERBUMBUNG</span></div>
+      <div id="p15" class="pillrow clip" data-start="142.48" data-duration="1.0" data-track-index="4" style="top: 552px"><span class="pill g">ANGIN LANCAR</span></div>
+      <div id="p16" class="pillrow clip" data-start="144.16" data-duration="2.54" data-track-index="3" style="top: 480px"><span class="pill r">HUJAN / PANAS TERIK: TAK ADA TEDUHAN</span></div>
+      <div id="p17" class="pillrow clip" data-start="147.68" data-duration="2.34" data-track-index="3" style="top: 480px"><span class="pill g">LALUAN AGAK LEBAR</span></div>
+      <div id="p18" class="pillrow clip" data-start="151.32" data-duration="1.8" data-track-index="3" style="top: 480px"><span class="pill g">CUKUP LUAS, TAK BERLAGA</span></div>
+      <div id="p19" class="pillrow clip" data-start="155.2" data-duration="1.98" data-track-index="3" style="top: 480px"><span class="pill w">IDEA: EVENT RUNNING DI SINI?</span></div>
+      <div id="p20" class="pillrow clip" data-start="159.06" data-duration="3.36" data-track-index="3" style="top: 480px"><span class="pill w">DAH PASANG MENTOL LAMPU</span></div>
+      <div id="p21" class="pillrow clip" data-start="161.5" data-duration="0.92" data-track-index="4" style="top: 552px"><span class="pill g">MALAM MEMANG CANTIK</span></div>
+      <div id="p22" class="pillrow clip" data-start="162.8" data-duration="3.96" data-track-index="3" style="top: 480px"><span class="pill w">AKU BELUM TRY DATANG MALAM</span></div>
+      <div id="card-near" class="card clip" data-start="166.76" data-duration="19.46" data-track-index="2">
+        <div class="card-in">
+          <div class="kick"><span id="nr-k" class="pill sm y">BERHAMPIRAN JAMBATAN</span></div>
+          <div class="ttl">ANJUNG FLORIA</div>
+          <div class="list">
+            <span id="nr-1" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>TEMPAT BERIADAH</span>
+            <span id="nr-2" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>TAMAN PERMAINAN KANAK-KANAK</span>
+            <span id="nr-3" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>SANTAI LAYAN ANGIN &amp; VIEW</span>
+            <span id="nr-4" class="pill sm y">PANTAI FLORIA: MASUK BERBAYAR*</span>
+            <span id="nr-5" class="pill sm w">TANDAS: BELAKANG TAMAN PERMAINAN</span>
+          </div>
+          <div id="nr-n" class="note" style="font-size: 18px; margin-top: 14px">*Kata VO: &quot;tak silap aku&quot;. Belum disahkan.</div>
+        </div>
+      </div>
+
+      <div id="p23" class="pillrow clip" data-start="188.7" data-duration="1.44" data-track-index="3" style="top: 480px"><span class="pill w">SALAH INFO? MAAF!</span></div>
+      <div id="p24" class="pillrow clip" data-start="190.56" data-duration="1.76" data-track-index="3" style="top: 480px"><span class="pill y">BETULKAN AKU DI RUANG KOMEN</span></div>
+      <div id="p25" class="pillrow clip" data-start="193.64" data-duration="2.6" data-track-index="3" style="top: 480px"><span class="pill y">DAH DATANG? SHARE GAMBAR DI KOMEN</span></div>
+      <div id="p26" class="pillrow clip" data-start="195.14" data-duration="1.1" data-track-index="4" style="top: 552px"><span class="pill w">BEST TAK?</span></div>
+      <div id="card-12" class="card clip" data-start="196.24" data-duration="8.16" data-track-index="2">
+        <div class="card-in">
+          <div class="ttl">TAMAN AWAM DI PUTRAJAYA</div>
+          <div class="big"><span style="color: var(--green)">±<span id="tm-n">0</span></span> <span class="u">TAMAN</span></div>
+          <div class="row"><span id="tm-1" class="pill sm g"><svg class="ic" viewBox="0 0 24 24"><path d="M4 12.5l5 5L20 6.5" /></svg>MASUK FREE</span><span id="tm-2" class="pill sm w">AKU REVIEW SATU PERSATU</span></div>
+        </div>
+      </div>
+
+      <div id="p27" class="pillrow clip" data-start="204.76" data-duration="4.615" data-track-index="3" style="top: 480px"><span class="pill y">JANGAN LUPA FOLLOW!</span></div>
+      <div id="p28" class="pillrow clip" data-start="205.96" data-duration="3.415" data-track-index="4" style="top: 552px"><span class="pill w">REPOST VIDEO NI</span></div>
+      <div id="p29" class="pillrow clip" data-start="207.04" data-duration="2.335" data-track-index="5" style="top: 624px"><span class="pill w">STAY TUNED!</span></div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const pop = (sel, t) => tl.fromTo(sel, { scale: 0.55, opacity: 0, y: 14 }, { scale: 1, opacity: 1, y: 0, duration: 0.32, ease: "back.out(2.2)" }, t);
+      const out = (sel, t) => tl.to(sel, { opacity: 0, scale: 0.92, duration: 0.12, ease: "power2.in" }, t);
+      const fade = (sel, t) => tl.fromTo(sel, { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.25, ease: "power3.out" }, t);
+      const count = (id, to, t, d) => { const o = { v: 0 }; tl.fromTo(o, { v: 0 }, { v: to, duration: d, ease: "power2.out",
+        onUpdate: () => { document.getElementById(id).textContent = Math.round(o.v); } }, t); };
+
+      // HOOK
+      pop("#chip", 0.05);
+      tl.fromTo("#hl1", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }, 0.1);
+      tl.fromTo("#hl2", { opacity: 0, scale: 1.4 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2)" }, 0.3);
+      tl.fromTo("#hl2 span", { x: 0, rotation: 0 }, { keyframes: [
+        { x: -5, rotation: -1.2, duration: 0.06 }, { x: 5, rotation: 1.2, duration: 0.06 },
+        { x: -3, rotation: -0.6, duration: 0.06 }, { x: 0, rotation: 0, duration: 0.06 },
+        { x: 0, rotation: 0, duration: 0.56 } ], repeat: 4, ease: "none" }, 0.62);
+      tl.fromTo("#sub", { opacity: 0, x: -80 }, { opacity: 1, x: 0, duration: 0.3, ease: "power3.out" }, 2.7);
+      out("#hook > *", 4.09);
+
+      document.querySelectorAll(".card").forEach((c) => {
+        const s = +c.dataset.start, d = +c.dataset.duration;
+        tl.fromTo(c, { opacity: 0, y: -30, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.35, ease: "power3.out" }, s + 0.02);
+        tl.to(c, { opacity: 0, y: -20, duration: 0.14, ease: "power2.in" }, s + d - 0.15);
+      });
+
+      // sejarah
+      fade("#h1", 19.06); fade("#h2", 25.16); fade("#h3", 29.1);
+      // sekarang
+      count("len-n", 500, 35.66, 0.9);
+      pop("#nw-1", 37.14); pop("#nw-2", 41.06); pop("#nw-3", 47.2); pop("#nw-4", 50.36);
+      // lokasi
+      pop("#lc-1", 54.76); pop("#lc-2", 57.6); pop("#lc-3", 59.3);
+      // pintu
+      fade("#gt-h1", 61.26); pop("#gt-1", 65.72); pop("#gt-2", 66.86); pop("#gt-3", 71.74);
+      fade("#gt-h2", 73.9); pop("#gt-4", 77.5); pop("#gt-5", 79.48); pop("#gt-6", 84.44);
+      // peraturan
+      fade("#ru-ok", 90.76); pop("#ro1", 91.1); pop("#ro2", 91.66); pop("#ro3", 92.4); pop("#ro4", 93.64); pop("#ro5", 94.56);
+      fade("#ru-no", 95.5); pop("#rn1", 96.32); pop("#rn2", 97.16); pop("#rn3", 98.14); pop("#rn4", 99.64); pop("#rn5", 100.3); pop("#rn6", 101.1);
+      // mercu tanda
+      pop("#mk-1", 117.54); fade("#mk-1b", 120.44); pop("#mk-2", 129.4); pop("#mk-3", 131.82);
+      // berhampiran
+      pop("#nr-k", 166.9); pop("#nr-1", 168.32); pop("#nr-2", 170.7); pop("#nr-3", 175.5); pop("#nr-4", 179.0); fade("#nr-n", 182.54); pop("#nr-5", 183.94);
+      // 12 taman
+      count("tm-n", 12, 198.3, 0.8); pop("#tm-1", 200.42); pop("#tm-2", 202.34);
+
+      document.querySelectorAll(".pillrow").forEach((r) => {
+        const s = +r.dataset.start, d = +r.dataset.duration;
+        pop(r.firstElementChild, s);
+        out(r.firstElementChild, s + d - 0.12);
+      });
+
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
