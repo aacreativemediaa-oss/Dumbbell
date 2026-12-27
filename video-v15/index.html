@@ -18,8 +18,8 @@
       /* Format terkini (docs/Format-Terkini-Dis-2026.pdf) — "hook + infografik + pills".
          Client revision (since v9): all text 10% smaller than the format sizes
          (headline 80→72, sub-headline block 38→34, 26→23.4, 30→27, 15→13.5).
-         The head travels from y≈170 (standing) to a chin at y≈1058 (squat bottom), x 400–660,
-         so every graphic sits in the band below it: y 1080–1396. */
+         Client revision: hook at the top (above the cap, y ≈ 78–215), one size, white + yellow;
+         panels at the middle of the frame (y 802–1118). */
       :root {
         --yellow: #ffe600;
         --green: #39ff14;
@@ -72,9 +72,9 @@
       .panel {
         position: absolute;
         left: 99px;
-        top: 1080px; /* lowest chin (bottom of the squat) ≈ y 1058 */
+        top: 802px; /* centred on the frame (client: graphics at the middle level) */
         width: 882px;
-        height: 316px; /* ends at 1396, just above the y 1400 floor */
+        height: 316px; /* ends at 1118 */
         padding: 22px 26px;
         border-radius: 30px;
         border: 5px solid #fff;
@@ -183,45 +183,28 @@
         white-space: nowrap;
       }
 
-      /* ---------- hook (headline + sub-headline block), in the band under the lowest chin ---------- */
+      /* ---------- hook: top of the frame, above the cap (cap top ≈ y 195 when standing); one size, white + yellow (client) ---------- */
       #hook .wrap {
         position: absolute;
-        left: 99px;
-        top: 1092px;
-        width: 882px;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
+        left: 40px;
+        top: 78px;
+        width: 1000px;
         text-align: center;
       }
       #hook .h {
+        display: block;
+        white-space: nowrap;
         font-family: var(--font-display);
-        font-size: 72px;
-        line-height: 1.02;
+        font-size: 60px;
+        line-height: 1.1;
         text-transform: uppercase;
         color: #fff;
-        -webkit-text-stroke: 10px var(--ink);
+        -webkit-text-stroke: 9px var(--ink);
         paint-order: stroke fill;
         text-shadow: 0 6px 0 var(--ink);
       }
       #hook .h .y {
         color: var(--yellow);
-      }
-      #hook .h .p {
-        color: var(--pink);
-      }
-      #hook .block {
-        margin-top: 18px;
-        font-family: var(--font-display);
-        font-size: 34px;
-        line-height: 1;
-        text-transform: uppercase;
-        color: var(--ink);
-        background: var(--green);
-        border: 5px solid var(--ink);
-        border-radius: 16px;
-        padding: 12px 22px;
-        box-shadow: 0 6px 0 var(--ink);
       }
 
       /* ---------- panel 2: step by step ---------- */
@@ -302,7 +285,7 @@
       .counter {
         position: absolute;
         right: 99px; /* lines up with the panel's right edge (981) */
-        top: 1000px; /* ends ≈ 1066, above the panel at 1080; clear of the head (x ≤ 660) */
+        top: 722px; /* ends ≈ 788, above the panel at 802 */
         display: flex;
         align-items: center;
         gap: 10px;
@@ -339,9 +322,10 @@
       <!-- ===================== HOOK (0.2–2.7) ===================== -->
       <div id="hook" class="layer clip" data-start="0.2" data-duration="2.5" data-track-index="2">
         <div class="wrap">
-          <div class="h">Tahun baru <span class="y">gym penuh</span><br /><span class="p">bau kepam</span></div>
-          <div class="block">Korang buat home workout je</div>
+          <div class="h" id="h1">Tahun baru gym penuh <span class="y">bau kepam,</span></div>
+          <div class="h" id="h2">korang buat <span class="y">home workout</span> je</div>
         </div>
+      </div>
       </div>
 
       <!-- ===================== PANEL 1: otot yang dilatih (2.9–6.0), realistic anatomy plates ===================== -->
@@ -454,8 +438,8 @@
       const fadeOut = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.25, ease: "power1.in" }, t);
 
       // ---------- HOOK: Slam headline, Stamp the sub-headline block ----------
-      tl.fromTo("#hook .h", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.2);
-      tl.fromTo("#hook .block", { scale: 1.3, rotation: -2, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.25, ease: "back.out(2.5)" }, 0.75);
+      tl.fromTo("#h1", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.2);
+      tl.fromTo("#h2", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.6);
       fadeOut("#hook .wrap", 2.45);
 
       // ---------- PANEL 1: muscles on realistic anatomy plates — each pill lights its muscle ----------
