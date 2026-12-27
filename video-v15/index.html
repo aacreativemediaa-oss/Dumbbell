@@ -382,8 +382,8 @@
       <!-- Original footage and its own audio, untouched (only tone-mapped HDR → SDR) -->
       <video id="v-main" class="clip" src="assets/media/main.mp4" data-start="0" data-duration="17.73" data-media-start="0" data-has-audio="true" data-track-index="0" playsinline></video>
 
-      <!-- ===================== HOOK (0.2–2.7) ===================== -->
-      <div id="hook" class="layer clip" data-start="0.2" data-duration="2.5" data-track-index="2">
+      <!-- ===================== HOOK (0.2–end) ===================== -->
+      <div id="hook" class="layer clip" data-start="0.2" data-duration="17.53" data-track-index="2">
         <div class="wrap">
           <div class="h" id="h1">Tahun baru gym penuh <span class="y">bau kepam,</span></div>
           <div class="h" id="h2">korang buat <span class="y">home workout</span> je</div>
@@ -502,7 +502,7 @@
       // ---------- HOOK: Slam headline, Stamp the sub-headline block ----------
       tl.fromTo("#h1", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.2);
       tl.fromTo("#h2", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.6);
-      fadeOut("#hook .wrap", 2.45);
+      fadeOut("#hook .wrap", 17.48); // client: the hook stays until the end of the video
 
       // ---------- PANEL 1: muscles on realistic anatomy plates — each pill lights its muscle ----------
       popPanel("#p1", 2.9);
