@@ -79,5 +79,5 @@ Saiz tulisan selepas −10%:
 
 `renders/Hook-Squat-Front-Raise-Home-Workout-FINAL-CRF14.mp4`:
 - video H.264 CRF 14, 1080×1920, 60fps, SDR BT.709;
-- 17.74s, kira-kira 16 Mbps, 36 MB;
+- 17.74s, kira-kira 16 Mbps, 35 MB;
 - audio AAC disalin terus daripada sumber (MD5 audio sama, −39.0 LUFS).
