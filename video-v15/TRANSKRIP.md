@@ -36,7 +36,7 @@ Semakan klien:
 | 840–1260 | 120–780 |
 
 Kedudukan setiap elemen:
-- **Hook:** y 252–380, x 120–960, Anton 56px. Ketika model berdiri (0.2–0.4s dan sekitar 1.8s), hook menutup cap dan kaca matanya, kerana TikTok tidak membenarkan teks di atas y 240.
+- **Hook:** y 252–380, x 120–960, Anton 56px, kekal dari 0.2s hingga habis video. Setiap kali model berdiri, hook menutup muka, kerana TikTok tidak membenarkan teks di atas y 240. Klien memilih untuk mengekalkan kedudukan ini.
 - **Panel:** y 846–1226, x 120–780 (lebar 660px), di tengah skrin. Pada titik paling bawah setiap squat (≈0.3s), muka model berada di belakang panel.
 - **Kiraan reps:** y 772–838, dengan tepi kanan pada x 780.
 
@@ -44,7 +44,7 @@ Kedudukan setiap elemen:
 
 | Masa | Grafik |
 |---|---|
-| 0.2–2.7s | **Hook**, 2 baris dengan satu saiz (Anton 56px, outline hitam, Slam), dua warna putih + kuning: "TAHUN BARU GYM PENUH **BAU KEPAM,**" / "KORANG BUAT **HOME WORKOUT** JE" |
+| 0.2–17.73s | **Hook** (klien: kekal sampai habis video), 2 baris dengan satu saiz (Anton 56px, outline hitam, Slam), dua warna putih + kuning: "TAHUN BARU GYM PENUH **BAU KEPAM,**" / "KORANG BUAT **HOME WORKOUT** JE" |
 | 2.9–6.0s | Chip **OTOT YANG DILATIH**: gambar anatomi realistik depan dan belakang. Pill pink masuk satu demi satu dan menyalakan otot: Peha depan · Punggung · Peha belakang · Bahu depan · Core |
 | 6.2–9.75s | Chip **STEP BY STEP** (lihat jadual di bawah) |
 | 9.95–17.55s | Chip **TIPS PEMULA**: "Mulakan **tanpa beban** dulu, kemudian naik". Langkah: TANPA BEBAN (Mula sini) → 1KG (Langkah 2) → 2KG (Langkah 3) |
