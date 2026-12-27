@@ -1,0 +1,70 @@
+# Transkrip & Log Suntingan v15: Hook + Infografik Squat + Front Raise
+
+Brief: tambah headline hook dan infografik/pill sahaja.
+- **Hook:** "Tahun baru gym penuh bau kepam, korang buat home workout je"
+- **Infografik:**
+  1. Otot yang dilatih (squat + front raise)
+  2. Step by step
+  3. Tips: mulakan tanpa beban dahulu, kemudian 1kg dan 2kg
+
+Ikut format terkini (`docs/Format-Terkini-Dis-2026.pdf`, jenis *hook + infografik + pills*), dengan semakan klien
+sejak v9: tulisan −10% dan kiraan reps kecil. Panel otot guna gambar anatomi realistik seperti v14.
+
+## 1. Video sumber
+
+`New Task` (Drive `1ij69hg5…`): 17.73s, 1080×1920, 60fps, SDR BT.709 (HEVC), audio AAC stereo −39.0 LUFS.
+
+- Disediakan sebagai H.264 CRF 12. Audio disalin terus (MD5 sama).
+- Dua shot: baju hitam 0–9.767s, baju putih 9.767–17.73s. Potongan, susunan dan kelajuan dikekalkan.
+
+## 2. Transkrip
+
+Whisper `large-v3` (Bahasa Melayu, VAD): **tiada percakapan**. Audio asal dikekalkan tanpa diubah. Tiada muzik dan tiada SFX.
+
+## 3. Kedudukan
+
+Kedudukan kepala dijejak dengan MediaPipe Pose setiap frame. Kepala bergerak dari y ≈ 170 (berdiri) hingga dagu y ≈ 1058
+(bawah squat), pada x 400–660. Jadi semua grafik diletakkan di jalur bawah:
+- hook pada y 1092–1330;
+- panel pada y 1080–1396 (882px lebar pada x = 99);
+- kiraan reps pada y 1000–1066, di kanan (x 880–981).
+
+## 4. Grafik
+
+| Masa | Grafik |
+|---|---|
+| 0.2–2.7s | **Hook**: "TAHUN BARU **GYM PENUH** / **BAU KEPAM**" (Anton 72px, outline hitam, Slam). Blok hijau "KORANG BUAT HOME WORKOUT JE" (Anton 34px, Stamp −2°) |
+| 2.9–6.0s | Chip **OTOT YANG DILATIH**: gambar anatomi realistik depan dan belakang. Pill pink masuk satu demi satu dan menyalakan otot: Peha depan · Punggung · Peha belakang · Bahu depan · Core |
+| 6.2–9.75s | Chip **STEP BY STEP** (lihat jadual di bawah) |
+| 9.95–17.55s | Chip **TIPS PEMULA**: "Mulakan **tanpa beban** dulu, kemudian naik". Langkah: TANPA BEBAN (Mula sini) → 1KG (Langkah 2) → 2KG (Langkah 3) |
+| 0.9–17.7s | Kotak kecil **REPS**, nombor naik 1 → 11 |
+
+Langkah step by step, setiap satu masuk pada fasa gerakan yang sama dalam rakaman. Langkah yang sudah lepas jadi malap 45%.
+Pada rep kedua, sorotan mengikut gerakan sekali lagi.
+
+| # | Langkah | Fasa gerakan |
+|---|---|---|
+| 1 | Berdiri, kaki **selebar bahu** | Berdiri |
+| 2 | Squat + angkat dumbbell **paras bahu** | Turun |
+| 3 | Naik berdiri, **turunkan perlahan** | Naik |
+
+Saiz tulisan selepas −10%:
+
+| Elemen | Saiz |
+|---|---|
+| Headline | 72px |
+| Blok | 34px |
+| Pill / tajuk | 23.4px |
+| Label | 27px |
+| Chip | 13.5px |
+| Nombor reps | 41px |
+
+**Kiraan reps**: titik paling rendah kepala setiap rep, daripada MediaPipe Pose.
+
+| Rep | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Saat | 1.03 | 2.57 | 4.10 | 5.82 | 7.33 | 8.92 | 10.58 | 12.17 | 13.83 | 15.47 | 17.07 |
+
+## 5. Fail akhir
+
+(akan dikemas kini selepas render)

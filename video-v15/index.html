@@ -1,0 +1,515 @@
+<!doctype html>
+<html lang="ms" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/gsap.min.js"></script>
+    <style>
+      @font-face {
+        font-family: "Anton";
+        src: url("assets/fonts/anton.woff2") format("woff2");
+        font-weight: 400;
+      }
+      @font-face {
+        font-family: "Montserrat";
+        src: url("assets/fonts/montserrat.woff2") format("woff2");
+        font-weight: 100 900;
+      }
+      /* Format terkini (docs/Format-Terkini-Dis-2026.pdf) — "hook + infografik + pills".
+         Client revision (since v9): all text 10% smaller than the format sizes
+         (headline 80→72, sub-headline block 38→34, 26→23.4, 30→27, 15→13.5).
+         The head travels from y≈170 (standing) to a chin at y≈1058 (squat bottom), x 400–660,
+         so every graphic sits in the band below it: y 1080–1396. */
+      :root {
+        --yellow: #ffe600;
+        --green: #39ff14;
+        --pink: #ff3d8b;
+        --red: #ff2d2d;
+        --ink: #0b0b0b;
+        --font-display: "Anton", sans-serif;
+        --font-body: "Montserrat", sans-serif;
+        /* dumbbell colours from the footage */
+        --db-1: #5ab4f0;
+        --db-2: #ff8fb1;
+        --db-3: #8fe3b4;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        background: var(--ink);
+      }
+      #root {
+        position: relative;
+        width: 1080px;
+        height: 1920px;
+        overflow: hidden;
+        font-family: var(--font-body);
+        color: #fff;
+      }
+      #v-main {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1080px;
+        height: 1920px;
+        object-fit: cover;
+        z-index: 1;
+      }
+      .layer {
+        position: absolute;
+        inset: 0;
+        z-index: 20;
+      }
+
+      /* ---------- panel (spec: 50% black, 5px white border, 30px radius, 882 wide at x = 99) ---------- */
+      .panel {
+        position: absolute;
+        left: 99px;
+        top: 1080px; /* lowest chin (bottom of the squat) ≈ y 1058 */
+        width: 882px;
+        height: 316px; /* ends at 1396, just above the y 1400 floor */
+        padding: 22px 26px;
+        border-radius: 30px;
+        border: 5px solid #fff;
+        background: rgba(11, 11, 11, 0.5);
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        font-family: var(--font-body);
+        font-weight: 800;
+        font-size: 13.5px;
+        letter-spacing: 1.8px;
+        text-transform: uppercase;
+        line-height: 1;
+        padding: 8px 14px;
+        border-radius: 999px;
+        background: var(--yellow);
+        color: var(--ink);
+        white-space: nowrap;
+      }
+      .title {
+        font-family: var(--font-body);
+        font-weight: 900;
+        font-size: 23.4px;
+        line-height: 1.2;
+        text-transform: uppercase;
+        margin-top: 12px;
+      }
+      .title .k {
+        color: var(--green);
+      }
+      .lbl {
+        font-family: var(--font-display);
+        font-size: 27px;
+        line-height: 1;
+        text-transform: uppercase;
+        color: #fff;
+        -webkit-text-stroke: 2px var(--ink);
+        paint-order: stroke fill;
+      }
+
+      /* ---------- panel 1: muscles on realistic anatomy plates (public domain, Gray's / M. Häggström) ---------- */
+      #p1 .body {
+        position: absolute;
+        left: 22px;
+        top: 52px;
+        width: 393px;
+        height: 240px;
+      }
+      #p1 .fig {
+        position: absolute;
+        top: 0;
+        width: 173px;
+        height: 240px;
+      }
+      #p1 .fig img,
+      #p1 .fig svg {
+        position: absolute;
+        inset: 0;
+        width: 173px;
+        height: 240px;
+      }
+      #p1 .fig img {
+        filter: saturate(0.85) brightness(0.95);
+      }
+      #p1 .fig.back,
+      #p1 .fig.back img,
+      #p1 .fig.back svg {
+        width: 209px;
+      }
+      #p1 .fig .tag {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -4px;
+        display: flex;
+        justify-content: center;
+      }
+      #p1 .fig .tag .chip {
+        padding: 6px 10px;
+      }
+      #p1 .pills {
+        position: absolute;
+        left: 420px;
+        top: 66px;
+        width: 412px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 12px;
+        align-content: flex-start;
+      }
+      .mpill {
+        display: inline-flex;
+        align-items: center;
+        font-family: var(--font-body);
+        font-weight: 900;
+        font-size: 23.4px;
+        line-height: 1;
+        text-transform: uppercase;
+        padding: 11px 18px;
+        border-radius: 999px;
+        border: 4px solid var(--ink);
+        background: var(--pink);
+        color: #fff;
+        box-shadow: 0 6px 0 var(--ink);
+        white-space: nowrap;
+      }
+
+      /* ---------- hook (headline + sub-headline block), in the band under the lowest chin ---------- */
+      #hook .wrap {
+        position: absolute;
+        left: 99px;
+        top: 1092px;
+        width: 882px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+      }
+      #hook .h {
+        font-family: var(--font-display);
+        font-size: 72px;
+        line-height: 1.02;
+        text-transform: uppercase;
+        color: #fff;
+        -webkit-text-stroke: 10px var(--ink);
+        paint-order: stroke fill;
+        text-shadow: 0 6px 0 var(--ink);
+      }
+      #hook .h .y {
+        color: var(--yellow);
+      }
+      #hook .h .p {
+        color: var(--pink);
+      }
+      #hook .block {
+        margin-top: 18px;
+        font-family: var(--font-display);
+        font-size: 34px;
+        line-height: 1;
+        text-transform: uppercase;
+        color: var(--ink);
+        background: var(--green);
+        border: 5px solid var(--ink);
+        border-radius: 16px;
+        padding: 12px 22px;
+        box-shadow: 0 6px 0 var(--ink);
+      }
+
+      /* ---------- panel 2: step by step ---------- */
+      #p2 .steps {
+        margin-top: 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      #p2 .st {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      #p2 .st .no {
+        flex: none;
+        width: 58px;
+        height: 58px;
+        border-radius: 50%;
+        border: 4px solid var(--ink);
+        background: var(--yellow);
+        color: var(--ink);
+        font-family: var(--font-display);
+        font-size: 34px;
+        line-height: 50px;
+        text-align: center;
+        box-shadow: 0 5px 0 var(--ink);
+      }
+      #p2 .st .tx {
+        font-family: var(--font-body);
+        font-weight: 900;
+        font-size: 23.4px;
+        line-height: 1.15;
+        text-transform: uppercase;
+        color: #fff;
+      }
+      #p2 .st .tx .k {
+        color: var(--yellow);
+      }
+
+      /* ---------- panel 3: start light ---------- */
+      #p3 .row {
+        position: absolute;
+        left: 26px;
+        top: 98px;
+        width: 830px;
+        height: 214px;
+      }
+      #p3 .db {
+        position: absolute;
+        top: 4px;
+        width: 190px;
+        height: 200px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      #p3 .db svg {
+        width: 140px;
+        height: 105px;
+        overflow: visible;
+      }
+      #p3 .db .lbl {
+        margin-top: 8px;
+      }
+      #p3 .db .chip {
+        margin-top: 10px;
+      }
+      #p3 .arrow {
+        position: absolute;
+        top: 26px;
+        width: 120px;
+        height: 60px;
+        overflow: visible;
+      }
+
+      /* ---------- small rep counter (client request), top-right above the panel, clear of the face ---------- */
+      .counter {
+        position: absolute;
+        right: 99px; /* lines up with the panel's right edge (981) */
+        top: 1000px; /* ends ≈ 1066, above the panel at 1080; clear of the head (x ≤ 660) */
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 10px 7px 12px;
+        border-radius: 18px;
+        border: 4px solid #fff;
+        background: rgba(11, 11, 11, 0.5);
+        z-index: 21;
+      }
+      .counter .num {
+        position: relative;
+        width: 46px;
+        height: 46px;
+      }
+      .counter .n {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 41px;
+        line-height: 1;
+        color: var(--yellow);
+        opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="17.73" data-width="1080" data-height="1920">
+      <!-- Original footage and its own audio, untouched (only tone-mapped HDR → SDR) -->
+      <video id="v-main" class="clip" src="assets/media/main.mp4" data-start="0" data-duration="17.73" data-media-start="0" data-has-audio="true" data-track-index="0" playsinline></video>
+
+      <!-- ===================== HOOK (0.2–2.7) ===================== -->
+      <div id="hook" class="layer clip" data-start="0.2" data-duration="2.5" data-track-index="2">
+        <div class="wrap">
+          <div class="h">Tahun baru <span class="y">gym penuh</span><br /><span class="p">bau kepam</span></div>
+          <div class="block">Korang buat home workout je</div>
+        </div>
+      </div>
+
+      <!-- ===================== PANEL 1: otot yang dilatih (2.9–6.0), realistic anatomy plates ===================== -->
+      <div id="g1" class="layer clip" data-start="2.9" data-duration="3.1" data-track-index="2">
+        <div class="panel" id="p1">
+          <div class="chip">Otot yang dilatih</div>
+          <div class="body">
+            <div class="fig" style="left: 0">
+              <img src="assets/img/otot-depan.png" alt="" />
+              <svg viewBox="0 0 690 960"><defs><radialGradient id="glow"><stop offset="0" stop-color="#ff3d8b" stop-opacity="0.9" /><stop offset="0.6" stop-color="#ff3d8b" stop-opacity="0.6" /><stop offset="1" stop-color="#ff3d8b" stop-opacity="0" /></radialGradient></defs>
+                <g class="mus" data-m="delt" fill="url(#glow)"><ellipse cx="141" cy="170" rx="62" ry="78" /><ellipse cx="508" cy="138" rx="62" ry="78" /></g>
+                <g class="mus" data-m="core" fill="url(#glow)"><ellipse cx="341" cy="410" rx="72" ry="160" /></g>
+                <g class="mus" data-m="quad" fill="url(#glow)"><ellipse cx="250" cy="750" rx="74" ry="170" /><ellipse cx="430" cy="750" rx="74" ry="170" /></g>
+              </svg>
+              <div class="tag"><div class="chip">Depan</div></div>
+            </div>
+            <div class="fig back" style="left: 184px">
+              <img src="assets/img/otot-belakang.png" alt="" />
+              <svg viewBox="0 0 740 850">
+                <g class="mus" data-m="glute" fill="url(#glow)"><ellipse cx="322" cy="510" rx="66" ry="66" /><ellipse cx="435" cy="510" rx="66" ry="66" /></g>
+                <g class="mus" data-m="ham" fill="url(#glow)"><ellipse cx="322" cy="665" rx="54" ry="96" /><ellipse cx="435" cy="665" rx="54" ry="96" /></g>
+              </svg>
+              <div class="tag"><div class="chip">Belakang</div></div>
+            </div>
+          </div>
+          <div class="pills">
+            <div class="mpill" data-m="quad">Peha depan</div>
+            <div class="mpill" data-m="glute">Punggung</div>
+            <div class="mpill" data-m="ham">Peha belakang</div>
+            <div class="mpill" data-m="delt">Bahu depan</div>
+            <div class="mpill" data-m="core">Core</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== PANEL 2: step by step, each step on its own phase of the rep (6.2–9.75) ===================== -->
+      <div id="g2" class="layer clip" data-start="6.2" data-duration="3.55" data-track-index="2">
+        <div class="panel" id="p2">
+          <div class="chip">Step by step</div>
+          <div class="steps">
+            <div class="st" id="s1"><div class="no">1</div><div class="tx">Berdiri, kaki <span class="k">selebar bahu</span></div></div>
+            <div class="st" id="s2"><div class="no">2</div><div class="tx">Squat + angkat dumbbell <span class="k">paras bahu</span></div></div>
+            <div class="st" id="s3"><div class="no">3</div><div class="tx">Naik berdiri, <span class="k">turunkan perlahan</span></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== TIPS: tanpa beban → 1KG → 2KG (9.95–17.55) ===================== -->
+      <div id="g3" class="layer clip" data-start="9.95" data-duration="7.6" data-track-index="2">
+        <div class="panel" id="p3">
+          <div class="chip">Tips pemula</div>
+          <div class="title">Mulakan <span class="k">tanpa beban</span> dulu, kemudian naik</div>
+          <div class="row">
+            <svg class="arrow" style="left: 196px" viewBox="0 0 120 60">
+              <path d="M8 30 H104 M88 14 L106 30 L88 46" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <svg class="arrow" style="left: 516px" viewBox="0 0 120 60">
+              <path d="M8 30 H104 M88 14 L106 30 L88 46" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+            <div class="db" id="db1" style="left: 0">
+              <svg viewBox="0 0 160 120">
+                <circle id="db1-ring" cx="80" cy="60" r="58" fill="none" stroke="#39ff14" stroke-width="6" />
+                <!-- bodyweight: figure with empty hands -->
+                <circle cx="80" cy="24" r="12" fill="#fff" stroke="#0b0b0b" stroke-width="3" />
+                <path d="M80 38 L80 76 M80 76 L66 104 M80 76 L94 104" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M80 46 L58 66 M80 46 L102 66" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" />
+              </svg>
+              <div class="lbl">Tanpa beban</div>
+              <div class="chip" style="background: var(--green)">Mula sini</div>
+            </div>
+            <div class="db" id="db2" style="left: 320px">
+              <svg viewBox="0 0 160 120">
+                <polygon points="16,40 34,30 52,40 52,80 34,90 16,80" fill="var(--db-3)" stroke="#0b0b0b" stroke-width="4" />
+                <polygon points="108,40 126,30 144,40 144,80 126,90 108,80" fill="var(--db-3)" stroke="#0b0b0b" stroke-width="4" />
+                <rect x="52" y="53" width="56" height="14" fill="var(--db-3)" stroke="#0b0b0b" stroke-width="4" />
+              </svg>
+              <div class="lbl">1KG</div>
+              <div class="chip">Langkah 2</div>
+            </div>
+            <div class="db" id="db3" style="left: 640px">
+              <svg viewBox="0 0 160 120">
+                <polygon points="10,34 32,22 54,34 54,86 32,98 10,86" fill="var(--db-1)" stroke="#0b0b0b" stroke-width="4" />
+                <polygon points="106,34 128,22 150,34 150,86 128,98 106,86" fill="var(--db-1)" stroke="#0b0b0b" stroke-width="4" />
+                <rect x="54" y="52" width="52" height="16" fill="var(--db-1)" stroke="#0b0b0b" stroke-width="4" />
+              </svg>
+              <div class="lbl">2KG</div>
+              <div class="chip">Langkah 3</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===================== REP COUNTER: counts up at the bottom of every squat ===================== -->
+      <div id="gc" class="layer clip" data-start="0" data-duration="19.97" data-track-index="3">
+        <div class="counter" id="cnt"><div class="chip">Reps</div><div class="num"><span class="n" id="n1">1</span><span class="n" id="n2">2</span><span class="n" id="n3">3</span><span class="n" id="n4">4</span><span class="n" id="n5">5</span><span class="n" id="n6">6</span><span class="n" id="n7">7</span><span class="n" id="n8">8</span><span class="n" id="n9">9</span><span class="n" id="n10">10</span><span class="n" id="n11">11</span></div></div>
+      </div>
+    </div>
+
+    <script>
+
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+
+      // spec animations: Pop-in (panel 0.85 → 1, 0.36 s; single items), Slide (lists from the left 60 px),
+      // Pulse (emphasised item), Fade out (whole group together). No zoom/flash/shake on the footage.
+      const popPanel = (sel, t) => tl.fromTo(sel, { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.36, ease: "back.out(1.6)" }, t);
+      const popItem = (sel, t) => tl.fromTo(sel, { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, t);
+      const slideIn = (sel, t) => tl.fromTo(sel, { x: -60, opacity: 0 }, { x: 0, opacity: 1, duration: 0.3, ease: "power3.out" }, t);
+      const pulse = (sel, t) => tl.fromTo(sel, { scale: 1 }, { keyframes: [{ scale: 1.1 }, { scale: 1 }], duration: 0.45, ease: "sine.inOut", immediateRender: false }, t);
+      const fadeOut = (sel, t) => tl.to(sel, { opacity: 0, duration: 0.25, ease: "power1.in" }, t);
+
+      // ---------- HOOK: Slam headline, Stamp the sub-headline block ----------
+      tl.fromTo("#hook .h", { scale: 1.35, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "power3.out" }, 0.2);
+      tl.fromTo("#hook .block", { scale: 1.3, rotation: -2, opacity: 0 }, { scale: 1, rotation: -2, opacity: 1, duration: 0.25, ease: "back.out(2.5)" }, 0.75);
+      fadeOut("#hook .wrap", 2.45);
+
+      // ---------- PANEL 1: muscles on realistic anatomy plates — each pill lights its muscle ----------
+      popPanel("#p1", 2.9);
+      tl.fromTo("#p1 .mus", { opacity: 0 }, { opacity: 0, duration: 0.01 }, 2.9);
+      [["quad", 3.2], ["glute", 3.6], ["ham", 4.0], ["delt", 4.4], ["core", 4.8]].forEach(([m, t]) => {
+        slideIn(`#p1 .mpill[data-m='${m}']`, t);
+        tl.to(`#p1 .mus[data-m='${m}']`, { opacity: 1, duration: 0.2 }, t);
+      });
+      pulse("#p1 .body", 5.3);
+      fadeOut("#g1 .panel", 5.75);
+
+      // ---------- PANEL 2: step by step — each step on its phase of the rep, past steps dim to 45% ----------
+      popPanel("#p2", 6.2);
+      slideIn("#s1", 6.45); // standing tall (6.5)
+      slideIn("#s2", 6.95); // going down + raise (bottom 7.33)
+      tl.to("#s1", { opacity: 0.45, duration: 0.2 }, 6.95);
+      slideIn("#s3", 7.7); // coming back up
+      tl.to("#s2", { opacity: 0.45, duration: 0.2 }, 7.7);
+      // second rep: the highlight follows the movement again
+      tl.to("#s3", { opacity: 0.45, duration: 0.2 }, 8.2);
+      tl.to("#s1", { opacity: 1, duration: 0.2 }, 8.2);
+      tl.to("#s1", { opacity: 0.45, duration: 0.2 }, 8.55);
+      tl.to("#s2", { opacity: 1, duration: 0.2 }, 8.55);
+      pulse("#s2 .no", 8.85);
+      tl.to("#s2", { opacity: 0.45, duration: 0.2 }, 9.2);
+      tl.to("#s3", { opacity: 1, duration: 0.2 }, 9.2);
+      fadeOut("#g2 .panel", 9.5);
+
+      // ---------- TIPS: tanpa beban → 1KG → 2KG, one step at a time ----------
+      popPanel("#p3", 9.95);
+      slideIn("#p3 .title", 10.25);
+      popItem("#db1", 10.75);
+      tl.fromTo("#p3 .arrow:nth-of-type(1)", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3 }, 11.8);
+      popItem("#db2", 12.2);
+      tl.fromTo("#p3 .arrow:nth-of-type(2)", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3 }, 13.3);
+      popItem("#db3", 13.7);
+      pulse("#db1", 14.9);
+      pulse("#db2", 15.8);
+      pulse("#db3", 16.7);
+      fadeOut("#g3 .panel", 17.3);
+
+      // ---------- rep counter ----------
+      const REPS = [1.03, 2.57, 4.1, 5.82, 7.33, 8.92, 10.58, 12.17, 13.83, 15.47, 17.07]; // squat bottoms: lowest head per rep (pose tracking), across both shots
+      tl.fromTo("#cnt", { scale: 0.85, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)" }, REPS[0] - 0.15);
+      REPS.forEach((t, i) => {
+        if (i > 0) tl.set("#n" + i, { opacity: 0 }, t);
+        tl.set("#n" + (i + 1), { opacity: 1 }, t);
+        tl.fromTo("#n" + (i + 1), { scale: 1.4 }, { scale: 1, duration: 0.3, ease: "back.out(3)", immediateRender: false }, t);
+      });
+      fadeOut("#cnt", 17.48);
+
+      window.__timelines["main"] = tl;
+      tl.seek(0);
+    </script>
+  </body>
+</html>
