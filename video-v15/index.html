@@ -312,6 +312,69 @@
         color: var(--yellow);
         opacity: 0;
       }
+
+      /* ================= TikTok safe zone (client): clear bands, scaled from 720×1280 to 1080×1920 =================
+         y 240–840 → x 120–960 ; y 840–1260 → x 120–780. Everything below stays inside those boxes. */
+      #hook .wrap {
+        left: 120px;
+        top: 252px;
+        width: 840px;
+      }
+      #hook .h {
+        font-size: 56px;
+        -webkit-text-stroke: 8px var(--ink);
+      }
+      .panel {
+        left: 120px;
+        top: 846px; /* middle of the frame, in the lower TikTok band (x ≤ 780) */
+        width: 660px;
+        height: 380px; /* ends at 1226 < 1260 */
+      }
+      #p1 .body {
+        top: 52px;
+        width: 339px;
+        height: 208px;
+      }
+      #p1 .fig,
+      #p1 .fig img,
+      #p1 .fig svg {
+        width: 150px;
+        height: 208px;
+      }
+      #p1 .fig.back,
+      #p1 .fig.back img,
+      #p1 .fig.back svg {
+        width: 181px;
+      }
+      #p1 .pills {
+        left: 366px;
+        top: 52px;
+        width: 262px;
+        flex-direction: column;
+        flex-wrap: nowrap;
+        align-items: flex-start;
+        gap: 9px;
+      }
+      #p1 .mpill {
+        padding: 9px 15px;
+      }
+      #p3 .row {
+        left: 22px;
+        top: 128px;
+        width: 606px;
+      }
+      #p3 .db {
+        width: 160px;
+      }
+      #p3 .arrow {
+        width: 56px;
+        height: 28px;
+        top: 38px;
+      }
+      .counter {
+        right: 300px; /* right edge at x 780, lines up with the panel */
+        top: 772px; /* ends ≈ 838, above the panel at 846 */
+      }
     </style>
   </head>
   <body>
@@ -325,7 +388,6 @@
           <div class="h" id="h1">Tahun baru gym penuh <span class="y">bau kepam,</span></div>
           <div class="h" id="h2">korang buat <span class="y">home workout</span> je</div>
         </div>
-      </div>
       </div>
 
       <!-- ===================== PANEL 1: otot yang dilatih (2.9–6.0), realistic anatomy plates ===================== -->
@@ -342,7 +404,7 @@
               </svg>
               <div class="tag"><div class="chip">Depan</div></div>
             </div>
-            <div class="fig back" style="left: 184px">
+            <div class="fig back" style="left: 158px">
               <img src="assets/img/otot-belakang.png" alt="" />
               <svg viewBox="0 0 740 850">
                 <g class="mus" data-m="glute" fill="url(#glow)"><ellipse cx="322" cy="510" rx="66" ry="66" /><ellipse cx="435" cy="510" rx="66" ry="66" /></g>
@@ -367,8 +429,8 @@
           <div class="chip">Step by step</div>
           <div class="steps">
             <div class="st" id="s1"><div class="no">1</div><div class="tx">Berdiri, kaki <span class="k">selebar bahu</span></div></div>
-            <div class="st" id="s2"><div class="no">2</div><div class="tx">Squat + angkat dumbbell <span class="k">paras bahu</span></div></div>
-            <div class="st" id="s3"><div class="no">3</div><div class="tx">Naik berdiri, <span class="k">turunkan perlahan</span></div></div>
+            <div class="st" id="s2"><div class="no">2</div><div class="tx">Squat + angkat dumbbell<br /><span class="k">paras bahu</span></div></div>
+            <div class="st" id="s3"><div class="no">3</div><div class="tx">Naik berdiri,<br /><span class="k">turunkan perlahan</span></div></div>
           </div>
         </div>
       </div>
@@ -377,12 +439,12 @@
       <div id="g3" class="layer clip" data-start="9.95" data-duration="7.6" data-track-index="2">
         <div class="panel" id="p3">
           <div class="chip">Tips pemula</div>
-          <div class="title">Mulakan <span class="k">tanpa beban</span> dulu, kemudian naik</div>
+          <div class="title">Mulakan <span class="k">tanpa beban</span> dulu,<br />kemudian naik berat</div>
           <div class="row">
-            <svg class="arrow" style="left: 196px" viewBox="0 0 120 60">
+            <svg class="arrow" style="left: 166px" viewBox="0 0 120 60">
               <path d="M8 30 H104 M88 14 L106 30 L88 46" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
-            <svg class="arrow" style="left: 516px" viewBox="0 0 120 60">
+            <svg class="arrow" style="left: 389px" viewBox="0 0 120 60">
               <path d="M8 30 H104 M88 14 L106 30 L88 46" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
             <div class="db" id="db1" style="left: 0">
@@ -396,7 +458,7 @@
               <div class="lbl">Tanpa beban</div>
               <div class="chip" style="background: var(--green)">Mula sini</div>
             </div>
-            <div class="db" id="db2" style="left: 320px">
+            <div class="db" id="db2" style="left: 223px">
               <svg viewBox="0 0 160 120">
                 <polygon points="16,40 34,30 52,40 52,80 34,90 16,80" fill="var(--db-3)" stroke="#0b0b0b" stroke-width="4" />
                 <polygon points="108,40 126,30 144,40 144,80 126,90 108,80" fill="var(--db-3)" stroke="#0b0b0b" stroke-width="4" />
@@ -405,7 +467,7 @@
               <div class="lbl">1KG</div>
               <div class="chip">Langkah 2</div>
             </div>
-            <div class="db" id="db3" style="left: 640px">
+            <div class="db" id="db3" style="left: 446px">
               <svg viewBox="0 0 160 120">
                 <polygon points="10,34 32,22 54,34 54,86 32,98 10,86" fill="var(--db-1)" stroke="#0b0b0b" stroke-width="4" />
                 <polygon points="106,34 128,22 150,34 150,86 128,98 106,86" fill="var(--db-1)" stroke="#0b0b0b" stroke-width="4" />
@@ -419,7 +481,7 @@
       </div>
 
       <!-- ===================== REP COUNTER: counts up at the bottom of every squat ===================== -->
-      <div id="gc" class="layer clip" data-start="0" data-duration="19.97" data-track-index="3">
+      <div id="gc" class="layer clip" data-start="0" data-duration="17.73" data-track-index="3">
         <div class="counter" id="cnt"><div class="chip">Reps</div><div class="num"><span class="n" id="n1">1</span><span class="n" id="n2">2</span><span class="n" id="n3">3</span><span class="n" id="n4">4</span><span class="n" id="n5">5</span><span class="n" id="n6">6</span><span class="n" id="n7">7</span><span class="n" id="n8">8</span><span class="n" id="n9">9</span><span class="n" id="n10">10</span><span class="n" id="n11">11</span></div></div>
       </div>
     </div>

@@ -26,16 +26,25 @@ Whisper `large-v3` (Bahasa Melayu, VAD): **tiada percakapan**. Audio asal dikeka
 Kedudukan kepala dijejak dengan MediaPipe Pose setiap frame. Kepala bergerak dari y ≈ 170 (berdiri) hingga dagu y ≈ 1058
 (bawah squat), pada x 400–660.
 
-Semakan klien: hook diletakkan di atas sekali dan tulisan lain di tengah.
-- Hook pada y 78–215, di atas cap (cap bermula y ≈ 195 ketika berdiri).
-- Panel pada y 802–1118 (882px lebar pada x = 99), di tengah skrin. Pada titik paling bawah setiap squat (≈0.3s), muka model berada di belakang panel.
-- Kiraan reps pada y 722–788, di kanan (x 880–981).
+Semakan klien:
+1. Hook di atas, tulisan lain di tengah.
+2. Semua elemen dalam **zon selamat TikTok**. Zon ini mengikut nisbah 720×1280 TikTok, diskala ke 1080×1920:
+
+| Jalur y | Julat x yang selamat |
+|---|---|
+| 240–840 | 120–960 |
+| 840–1260 | 120–780 |
+
+Kedudukan setiap elemen:
+- **Hook:** y 252–380, x 120–960, Anton 56px. Ketika model berdiri (0.2–0.4s dan sekitar 1.8s), hook menutup cap dan kaca matanya, kerana TikTok tidak membenarkan teks di atas y 240.
+- **Panel:** y 846–1226, x 120–780 (lebar 660px), di tengah skrin. Pada titik paling bawah setiap squat (≈0.3s), muka model berada di belakang panel.
+- **Kiraan reps:** y 772–838, dengan tepi kanan pada x 780.
 
 ## 4. Grafik
 
 | Masa | Grafik |
 |---|---|
-| 0.2–2.7s | **Hook**, 2 baris dengan satu saiz (Anton 60px, outline hitam, Slam), dua warna putih + kuning: "TAHUN BARU GYM PENUH **BAU KEPAM,**" / "KORANG BUAT **HOME WORKOUT** JE" |
+| 0.2–2.7s | **Hook**, 2 baris dengan satu saiz (Anton 56px, outline hitam, Slam), dua warna putih + kuning: "TAHUN BARU GYM PENUH **BAU KEPAM,**" / "KORANG BUAT **HOME WORKOUT** JE" |
 | 2.9–6.0s | Chip **OTOT YANG DILATIH**: gambar anatomi realistik depan dan belakang. Pill pink masuk satu demi satu dan menyalakan otot: Peha depan · Punggung · Peha belakang · Bahu depan · Core |
 | 6.2–9.75s | Chip **STEP BY STEP** (lihat jadual di bawah) |
 | 9.95–17.55s | Chip **TIPS PEMULA**: "Mulakan **tanpa beban** dulu, kemudian naik". Langkah: TANPA BEBAN (Mula sini) → 1KG (Langkah 2) → 2KG (Langkah 3) |
@@ -54,7 +63,7 @@ Saiz tulisan selepas −10%:
 
 | Elemen | Saiz |
 |---|---|
-| Hook (semua baris) | 60px |
+| Hook (semua baris) | 56px |
 | Pill / tajuk | 23.4px |
 | Label | 27px |
 | Chip | 13.5px |
