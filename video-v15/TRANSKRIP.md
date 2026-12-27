@@ -48,7 +48,7 @@ Kedudukan setiap elemen:
 | 2.9–6.0s | Chip **OTOT YANG DILATIH**: gambar anatomi realistik depan dan belakang. Pill pink masuk satu demi satu dan menyalakan otot: Peha depan · Punggung · Peha belakang · Bahu depan · Core |
 | 6.2–9.75s | Chip **STEP BY STEP** (lihat jadual di bawah) |
 | 9.95–17.55s | Chip **TIPS PEMULA**: "Mulakan **tanpa beban** dulu, kemudian naik". Langkah: TANPA BEBAN (Mula sini) → 1KG (Langkah 2) → 2KG (Langkah 3) |
-| 0.9–17.7s | Kotak kecil **REPS**, nombor naik 1 → 11 |
+| 1.03–17.7s | Kotak kecil **REPS**, nombor naik 1 → 11 |
 
 Langkah step by step, setiap satu masuk pada fasa gerakan yang sama dalam rakaman. Langkah yang sudah lepas jadi malap 45%.
 Pada rep kedua, sorotan mengikut gerakan sekali lagi.
@@ -77,4 +77,7 @@ Saiz tulisan selepas −10%:
 
 ## 5. Fail akhir
 
-(akan dikemas kini selepas render)
+`renders/Hook-Squat-Front-Raise-Home-Workout-FINAL-CRF14.mp4`:
+- video H.264 CRF 14, 1080×1920, 60fps, SDR BT.709;
+- 17.74s, kira-kira 16 Mbps, 36 MB;
+- audio AAC disalin terus daripada sumber (MD5 audio sama, −39.0 LUFS).
