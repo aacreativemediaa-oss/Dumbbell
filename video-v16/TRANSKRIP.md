@@ -81,4 +81,7 @@ Saiz tulisan selepas −10%:
 
 ## 5. Fail akhir
 
-(akan dikemas kini selepas render)
+`renders/Hook-Raya-Squat-Front-Raise-FINAL-CRF14.mp4`:
+- video H.264 CRF 14, 1080×1920, 60fps, SDR BT.709;
+- 17.60s, kira-kira 20 Mbps, 44 MB;
+- audio AAC disalin terus daripada sumber (MD5 audio sama, −42.5 LUFS).
