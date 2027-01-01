@@ -73,4 +73,7 @@ Saiz tulisan selepas −10%: hook 56px, pill/tajuk 23.4px, label 27px, chip 13.5
 
 ## 5. Fail akhir
 
-Belum di-render; menunggu OK klien pada contoh gambar.
+`renders/Hook-Raya-Mac-2027-Deadlift-FINAL-CRF14.mp4` (di-render selepas klien beri "Ok render"):
+- video H.264 CRF 14, 1080×1920, 60fps, SDR BT.709;
+- 20.95s, kira-kira 15 Mbps, 40 MB;
+- audio AAC disalin terus daripada sumber (MD5 audio sama, −48.2 LUFS).
